@@ -1,0 +1,57 @@
+name: Build plugin
+
+on:
+  workflow_dispatch:          # lets you click "Run workflow"
+  push:
+    branches: [main, master]  # also runs when you upload changes
+  pull_request:
+
+jobs:
+  build:
+    name: Compile plugin jar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4            # download your repository files
+
+      - uses: actions/setup-java@v4          # install Java 21
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build with Maven               # THE COMPILE STEP
+        shell: bash
+        run: mvn -B -ntp package 2>&1 | tee build.log
+
+      - name: Show the first compile errors in the run summary
+        if: failure()                        # only if the build failed
+        shell: bash
+        run: |
+          {
+            echo "### Build failed"
+            echo '```'
+            grep -E "\[ERROR\]|error:" build.log | head -60 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the plugin jar          # this is what you download
+        uses: actions/upload-artifact@v4
+        with:
+          name: NegativeSMP
+          path: plugin/target/NegativeSMP.jar
+          if-no-files-found: error
+
+      - name: Upload the resource pack (if it is in the repository)
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEGATIVE-SMP-Pack
+          path: resourcepack/NEGATIVE-SMP-Pack.zip
+          if-no-files-found: ignore
+
+      - name: Upload the full build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
