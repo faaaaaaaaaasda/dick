@@ -1,4 +1,5 @@
-name: Build NegativeSMP
+
+name: Build plugin
 
 on:
   workflow_dispatch:
@@ -13,7 +14,7 @@ permissions:
 
 jobs:
   build:
-    name: Compile NegativeSMP
+    name: Compile plugin jar
     runs-on: ubuntu-latest
 
     steps:
@@ -22,79 +23,54 @@ jobs:
         uses: actions/checkout@v4
 
       # Install Java 21
-      - name: Setup Java
+      - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
 
-      # Install Maven
-      - name: Setup Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: '3.9.9'
-
-      # Check installations
+      # Verify Java and Maven
       - name: Check Java and Maven
         run: |
           java -version
           mvn -version
 
-      # Compile plugin
-      - name: Build NegativeSMP
+      # Build using Maven
+      - name: Build with Maven
         shell: bash
         run: |
           set -o pipefail
           mvn -B -ntp clean package 2>&1 | tee build.log
 
-      # Display errors without failing this step again
+      # Display errors if build fails
       - name: Show build errors
         if: failure()
         shell: bash
         run: |
-          echo "## Build failed" >> "$GITHUB_STEP_SUMMARY"
-          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "## Build failed"
+            echo ""
+            echo '```text'
+            if [ -f build.log ]; then
+              grep -E -i '\[ERROR\]|error:|BUILD FAILURE|Caused by:' build.log | head -60 || true
+            else
+              echo "Build log was not generated."
+            fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
-          if [ -f build.log ]; then
-            grep -E '\[ERROR\]|error:' build.log | head -60 >> "$GITHUB_STEP_SUMMARY" || true
-          else
-            echo "Build log not found." >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          exit 0
-
-      # Find compiled plugin
-      - name: Find plugin JAR
-        id: jar
-        if: success()
-        shell: bash
-        run: |
-          JAR=$(find . -type f -path '*/target/*.jar' \
-            ! -name '*-sources.jar' \
-            ! -name '*-javadoc.jar' \
-            ! -name 'original-*' | head -1)
-
-          if [ -z "$JAR" ]; then
-            echo "No plugin JAR found!"
-            exit 1
-          fi
-
-          echo "file=$JAR" >> "$GITHUB_OUTPUT"
-          echo "Plugin found: $JAR"
-
-      # Upload plugin
-      - name: Upload NegativeSMP Plugin
+      # Upload plugin JAR
+      - name: Upload plugin JAR
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: NegativeSMP
-          path: ${{ steps.jar.outputs.file }}
+          path: plugin/target/NegativeSMP.jar
           if-no-files-found: error
 
-      # Upload resource pack
-      - name: Upload Resource Pack
+      # Upload resource pack if available
+      - name: Upload resource pack
         if: success()
         uses: actions/upload-artifact@v4
         with:
@@ -103,10 +79,11 @@ jobs:
           if-no-files-found: ignore
 
       # Always upload build log
-      - name: Upload Build Log
+      - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: build-log
           path: build.log
           if-no-files-found: ignore
+
