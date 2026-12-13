@@ -1,0 +1,1634 @@
+{
+ "items": [
+  {
+   "id": "negative_shard",
+   "name": "Negative Shard",
+   "kind": "MATERIAL",
+   "desc": "A splinter of crystallised dark. Earned from boss fights and from kills that count.",
+   "color": "#7A3FA8"
+  },
+  {
+   "id": "abyssal_ingot",
+   "name": "Abyssal Ingot",
+   "kind": "MATERIAL",
+   "desc": "Shards fused with netherite into a metal that drinks light. The base of every Negative tool.",
+   "color": "#3B2A5A"
+  },
+  {
+   "id": "core_hollow_king",
+   "name": "Core of Hollow King",
+   "kind": "BOSS_CORE",
+   "desc": "The heart of The Hollow King. Dropped to the top 3 damage dealers.",
+   "color": "#9B1C2A",
+   "boss": "hollow_king"
+  },
+  {
+   "id": "core_cinder_matriarch",
+   "name": "Core of Cinder Matriarch",
+   "kind": "BOSS_CORE",
+   "desc": "The heart of The Cinder Matriarch. Dropped to the top 3 damage dealers.",
+   "color": "#9B1C2A",
+   "boss": "cinder_matriarch"
+  },
+  {
+   "id": "core_frostbound_colossus",
+   "name": "Core of Frostbound Colossus",
+   "kind": "BOSS_CORE",
+   "desc": "The heart of The Frostbound Colossus. Dropped to the top 3 damage dealers.",
+   "color": "#9B1C2A",
+   "boss": "frostbound_colossus"
+  },
+  {
+   "id": "core_stormcaller",
+   "name": "Core of Stormcaller",
+   "kind": "BOSS_CORE",
+   "desc": "The heart of The Stormcaller. Dropped to the top 3 damage dealers.",
+   "color": "#9B1C2A",
+   "boss": "stormcaller"
+  },
+  {
+   "id": "core_void_warden",
+   "name": "Core of Void Warden",
+   "kind": "BOSS_CORE",
+   "desc": "The heart of The Void Warden. Dropped to the top 3 damage dealers.",
+   "color": "#9B1C2A",
+   "boss": "void_warden"
+  },
+  {
+   "id": "core_blood_duchess",
+   "name": "Core of Blood Duchess",
+   "kind": "BOSS_CORE",
+   "desc": "The heart of The Blood Duchess. Dropped to the top 3 damage dealers.",
+   "color": "#9B1C2A",
+   "boss": "blood_duchess"
+  },
+  {
+   "id": "fragment_shadow",
+   "name": "Fragment of Shadow",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Shadow power. Sometimes drops when you win a counted fight against a Shadow.",
+   "color": "#3b2a5a",
+   "origin": "shadow"
+  },
+  {
+   "id": "fragment_fire",
+   "name": "Fragment of Fire",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Fire power. Sometimes drops when you win a counted fight against a Fire.",
+   "color": "#8b1a1a",
+   "origin": "fire"
+  },
+  {
+   "id": "fragment_ice",
+   "name": "Fragment of Ice",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Ice power. Sometimes drops when you win a counted fight against a Ice.",
+   "color": "#5aa0c8",
+   "origin": "ice"
+  },
+  {
+   "id": "fragment_storm",
+   "name": "Fragment of Storm",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Storm power. Sometimes drops when you win a counted fight against a Storm.",
+   "color": "#7aa5d6",
+   "origin": "storm"
+  },
+  {
+   "id": "fragment_blood",
+   "name": "Fragment of Blood",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Blood power. Sometimes drops when you win a counted fight against a Blood.",
+   "color": "#8b0000",
+   "origin": "blood"
+  },
+  {
+   "id": "fragment_void",
+   "name": "Fragment of Void",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Void power. Sometimes drops when you win a counted fight against a Void.",
+   "color": "#2b0a3d",
+   "origin": "void"
+  },
+  {
+   "id": "fragment_light",
+   "name": "Fragment of Light",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Light power. Sometimes drops when you win a counted fight against a Light.",
+   "color": "#e8e0c0",
+   "origin": "light"
+  },
+  {
+   "id": "fragment_dragon",
+   "name": "Fragment of Dragon",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Dragon power. Sometimes drops when you win a counted fight against a Dragon.",
+   "color": "#6b0f1a",
+   "origin": "dragon"
+  },
+  {
+   "id": "fragment_earth",
+   "name": "Fragment of Earth",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Earth power. Sometimes drops when you win a counted fight against a Earth.",
+   "color": "#6b4f2a",
+   "origin": "earth"
+  },
+  {
+   "id": "fragment_venom",
+   "name": "Fragment of Venom",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Venom power. Sometimes drops when you win a counted fight against a Venom.",
+   "color": "#3d7a2a",
+   "origin": "venom"
+  },
+  {
+   "id": "fragment_necro",
+   "name": "Fragment of Necro",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Necro power. Sometimes drops when you win a counted fight against a Necro.",
+   "color": "#2a2a2a",
+   "origin": "necro"
+  },
+  {
+   "id": "fragment_iron",
+   "name": "Fragment of Iron",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Iron power. Sometimes drops when you win a counted fight against a Iron.",
+   "color": "#7f8791",
+   "origin": "iron"
+  },
+  {
+   "id": "fragment_tide",
+   "name": "Fragment of Tide",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Tide power. Sometimes drops when you win a counted fight against a Tide.",
+   "color": "#1f5f7a",
+   "origin": "tide"
+  },
+  {
+   "id": "fragment_gale",
+   "name": "Fragment of Gale",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Gale power. Sometimes drops when you win a counted fight against a Gale.",
+   "color": "#a9c4d0",
+   "origin": "gale"
+  },
+  {
+   "id": "fragment_dune",
+   "name": "Fragment of Dune",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Dune power. Sometimes drops when you win a counted fight against a Dune.",
+   "color": "#c2a14a",
+   "origin": "dune"
+  },
+  {
+   "id": "fragment_spirit",
+   "name": "Fragment of Spirit",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Spirit power. Sometimes drops when you win a counted fight against a Spirit.",
+   "color": "#9fb8c8",
+   "origin": "spirit"
+  },
+  {
+   "id": "fragment_time",
+   "name": "Fragment of Time",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Time power. Sometimes drops when you win a counted fight against a Time.",
+   "color": "#d4af37",
+   "origin": "time"
+  },
+  {
+   "id": "fragment_chaos",
+   "name": "Fragment of Chaos",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Chaos power. Sometimes drops when you win a counted fight against a Chaos.",
+   "color": "#7b2d8e",
+   "origin": "chaos"
+  },
+  {
+   "id": "fragment_beast",
+   "name": "Fragment of Beast",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Beast power. Sometimes drops when you win a counted fight against a Beast.",
+   "color": "#5c3b1e",
+   "origin": "beast"
+  },
+  {
+   "id": "fragment_moon",
+   "name": "Fragment of Moon",
+   "kind": "FRAGMENT",
+   "desc": "A shard of Moon power. Sometimes drops when you win a counted fight against a Moon.",
+   "color": "#b8c0e0",
+   "origin": "moon"
+  },
+  {
+   "id": "mana_crystal",
+   "name": "Mana Crystal",
+   "kind": "CRYSTAL",
+   "desc": "Carry one. If a player would take 1 mana from you on death, the crystal shatters instead and you keep it.",
+   "color": "#B06EFF"
+  },
+  {
+   "id": "rune_shadow",
+   "name": "Rune of Shadow",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Shadow only.",
+   "color": "#3b2a5a",
+   "origin": "shadow"
+  },
+  {
+   "id": "rune_fire",
+   "name": "Rune of Fire",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Fire only.",
+   "color": "#8b1a1a",
+   "origin": "fire"
+  },
+  {
+   "id": "rune_ice",
+   "name": "Rune of Ice",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Ice only.",
+   "color": "#5aa0c8",
+   "origin": "ice"
+  },
+  {
+   "id": "rune_storm",
+   "name": "Rune of Storm",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Storm only.",
+   "color": "#7aa5d6",
+   "origin": "storm"
+  },
+  {
+   "id": "rune_blood",
+   "name": "Rune of Blood",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Blood only.",
+   "color": "#8b0000",
+   "origin": "blood"
+  },
+  {
+   "id": "rune_void",
+   "name": "Rune of Void",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Void only.",
+   "color": "#2b0a3d",
+   "origin": "void"
+  },
+  {
+   "id": "rune_light",
+   "name": "Rune of Light",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Light only.",
+   "color": "#e8e0c0",
+   "origin": "light"
+  },
+  {
+   "id": "rune_dragon",
+   "name": "Rune of Dragon",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Dragon only.",
+   "color": "#6b0f1a",
+   "origin": "dragon"
+  },
+  {
+   "id": "rune_earth",
+   "name": "Rune of Earth",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Earth only.",
+   "color": "#6b4f2a",
+   "origin": "earth"
+  },
+  {
+   "id": "rune_venom",
+   "name": "Rune of Venom",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Venom only.",
+   "color": "#3d7a2a",
+   "origin": "venom"
+  },
+  {
+   "id": "rune_necro",
+   "name": "Rune of Necro",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Necro only.",
+   "color": "#2a2a2a",
+   "origin": "necro"
+  },
+  {
+   "id": "rune_iron",
+   "name": "Rune of Iron",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Iron only.",
+   "color": "#7f8791",
+   "origin": "iron"
+  },
+  {
+   "id": "rune_tide",
+   "name": "Rune of Tide",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Tide only.",
+   "color": "#1f5f7a",
+   "origin": "tide"
+  },
+  {
+   "id": "rune_gale",
+   "name": "Rune of Gale",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Gale only.",
+   "color": "#a9c4d0",
+   "origin": "gale"
+  },
+  {
+   "id": "rune_dune",
+   "name": "Rune of Dune",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Dune only.",
+   "color": "#c2a14a",
+   "origin": "dune"
+  },
+  {
+   "id": "rune_spirit",
+   "name": "Rune of Spirit",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Spirit only.",
+   "color": "#9fb8c8",
+   "origin": "spirit"
+  },
+  {
+   "id": "rune_time",
+   "name": "Rune of Time",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Time only.",
+   "color": "#d4af37",
+   "origin": "time"
+  },
+  {
+   "id": "rune_chaos",
+   "name": "Rune of Chaos",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Chaos only.",
+   "color": "#7b2d8e",
+   "origin": "chaos"
+  },
+  {
+   "id": "rune_beast",
+   "name": "Rune of Beast",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Beast only.",
+   "color": "#5c3b1e",
+   "origin": "beast"
+  },
+  {
+   "id": "rune_moon",
+   "name": "Rune of Moon",
+   "kind": "RUNE",
+   "desc": "Right-click to shorten the cooldown of your selected ability. Moon only.",
+   "color": "#b8c0e0",
+   "origin": "moon"
+  },
+  {
+   "id": "tome_lifesteal",
+   "name": "Tome of Lifesteal",
+   "kind": "TOME",
+   "desc": "Heal for a share of the damage you deal. Right-click with the item in your off-hand.",
+   "color": "#D4AF37",
+   "enchant": "lifesteal"
+  },
+  {
+   "id": "tome_venomous",
+   "name": "Tome of Venomous",
+   "kind": "TOME",
+   "desc": "Hits sometimes poison the target. Right-click with the item in your off-hand.",
+   "color": "#D4AF37",
+   "enchant": "venomous"
+  },
+  {
+   "id": "tome_executioner",
+   "name": "Tome of Executioner",
+   "kind": "TOME",
+   "desc": "Deal more damage to targets below 35% health. Right-click with the item in your off-hand.",
+   "color": "#D4AF37",
+   "enchant": "executioner"
+  },
+  {
+   "id": "tome_bulwark",
+   "name": "Tome of Bulwark",
+   "kind": "TOME",
+   "desc": "Take less damage from other players. Right-click with the item in your off-hand.",
+   "color": "#D4AF37",
+   "enchant": "bulwark"
+  },
+  {
+   "id": "tome_fleetfoot",
+   "name": "Tome of Fleetfoot",
+   "kind": "TOME",
+   "desc": "Move faster. Right-click with the item in your off-hand.",
+   "color": "#D4AF37",
+   "enchant": "fleetfoot"
+  },
+  {
+   "id": "tome_vitality",
+   "name": "Tome of Vitality",
+   "kind": "TOME",
+   "desc": "Gain extra health. Right-click with the item in your off-hand.",
+   "color": "#D4AF37",
+   "enchant": "vitality"
+  },
+  {
+   "id": "potion_mending",
+   "name": "Elixir of Mending",
+   "kind": "POTION",
+   "desc": "Slowly mends wounds and lends a short shield.",
+   "color": "#E0507A",
+   "effects": [
+    {
+     "effect": "regeneration",
+     "amp": 2,
+     "dur": 8
+    },
+    {
+     "effect": "absorption",
+     "amp": 1,
+     "dur": 20
+    }
+   ]
+  },
+  {
+   "id": "potion_fury",
+   "name": "Draught of Fury",
+   "kind": "POTION",
+   "desc": "Strength and speed for half a minute.",
+   "color": "#C03030",
+   "effects": [
+    {
+     "effect": "strength",
+     "amp": 0,
+     "dur": 30
+    },
+    {
+     "effect": "speed",
+     "amp": 1,
+     "dur": 30
+    }
+   ]
+  },
+  {
+   "id": "potion_shadows",
+   "name": "Vial of Shadows",
+   "kind": "POTION",
+   "desc": "Vanish and see in the dark.",
+   "color": "#3B2A5A",
+   "effects": [
+    {
+     "effect": "invisibility",
+     "amp": 0,
+     "dur": 25
+    },
+    {
+     "effect": "speed",
+     "amp": 0,
+     "dur": 25
+    },
+    {
+     "effect": "night_vision",
+     "amp": 0,
+     "dur": 25
+    }
+   ]
+  },
+  {
+   "id": "potion_warding",
+   "name": "Phial of Warding",
+   "kind": "POTION",
+   "desc": "Harden against blows and fire.",
+   "color": "#5A6EA0",
+   "effects": [
+    {
+     "effect": "resistance",
+     "amp": 1,
+     "dur": 25
+    },
+    {
+     "effect": "fire_resistance",
+     "amp": 0,
+     "dur": 60
+    }
+   ]
+  },
+  {
+   "id": "abyssal_blade",
+   "name": "Abyssal Blade",
+   "kind": "WEAPON",
+   "desc": "A plain, brutal sword of abyssal metal. Anyone may wield it.",
+   "color": "#6A3FA0",
+   "damage": 8.5,
+   "speed": 1.6
+  },
+  {
+   "id": "negative_plate_head",
+   "name": "Negative Helm",
+   "kind": "ARMOR",
+   "desc": "Part of the Negative Plate set.",
+   "color": "#6A3FA0",
+   "set": "negative_plate",
+   "slot": "HEAD",
+   "armor": 3,
+   "toughness": 2,
+   "health": 2,
+   "speed": 0.0,
+   "base": "HELMET"
+  },
+  {
+   "id": "negative_plate_chest",
+   "name": "Negative Cuirass",
+   "kind": "ARMOR",
+   "desc": "Part of the Negative Plate set.",
+   "color": "#6A3FA0",
+   "set": "negative_plate",
+   "slot": "CHEST",
+   "armor": 8,
+   "toughness": 2,
+   "health": 2,
+   "speed": 0.0,
+   "base": "CHESTPLATE"
+  },
+  {
+   "id": "negative_plate_legs",
+   "name": "Negative Greaves",
+   "kind": "ARMOR",
+   "desc": "Part of the Negative Plate set.",
+   "color": "#6A3FA0",
+   "set": "negative_plate",
+   "slot": "LEGS",
+   "armor": 6,
+   "toughness": 2,
+   "health": 2,
+   "speed": 0.0,
+   "base": "LEGGINGS"
+  },
+  {
+   "id": "negative_plate_feet",
+   "name": "Negative Sabatons",
+   "kind": "ARMOR",
+   "desc": "Part of the Negative Plate set.",
+   "color": "#6A3FA0",
+   "set": "negative_plate",
+   "slot": "FEET",
+   "armor": 3,
+   "toughness": 2,
+   "health": 2,
+   "speed": 0.0,
+   "base": "BOOTS"
+  },
+  {
+   "id": "wraithweave_head",
+   "name": "Wraithweave Hood",
+   "kind": "ARMOR",
+   "desc": "Part of the Wraithweave set.",
+   "color": "#8A8A96",
+   "set": "wraithweave",
+   "slot": "HEAD",
+   "armor": 2,
+   "toughness": 0,
+   "health": 0,
+   "speed": 0.02,
+   "base": "HELMET"
+  },
+  {
+   "id": "wraithweave_chest",
+   "name": "Wraithweave Vest",
+   "kind": "ARMOR",
+   "desc": "Part of the Wraithweave set.",
+   "color": "#8A8A96",
+   "set": "wraithweave",
+   "slot": "CHEST",
+   "armor": 5,
+   "toughness": 0,
+   "health": 0,
+   "speed": 0.02,
+   "base": "CHESTPLATE"
+  },
+  {
+   "id": "wraithweave_legs",
+   "name": "Wraithweave Leggings",
+   "kind": "ARMOR",
+   "desc": "Part of the Wraithweave set.",
+   "color": "#8A8A96",
+   "set": "wraithweave",
+   "slot": "LEGS",
+   "armor": 4,
+   "toughness": 0,
+   "health": 0,
+   "speed": 0.02,
+   "base": "LEGGINGS"
+  },
+  {
+   "id": "wraithweave_feet",
+   "name": "Wraithweave Boots",
+   "kind": "ARMOR",
+   "desc": "Part of the Wraithweave set.",
+   "color": "#8A8A96",
+   "set": "wraithweave",
+   "slot": "FEET",
+   "armor": 2,
+   "toughness": 0,
+   "health": 0,
+   "speed": 0.02,
+   "base": "BOOTS"
+  }
+ ],
+ "recipes": [
+  {
+   "id": "abyssal_ingot",
+   "type": "SHAPELESS",
+   "output": "abyssal_ingot",
+   "count": 1,
+   "ingredients": [
+    "item:negative_shard",
+    "item:negative_shard",
+    "item:negative_shard",
+    "item:negative_shard",
+    "NETHERITE_INGOT"
+   ]
+  },
+  {
+   "id": "mana_crystal",
+   "type": "SHAPED",
+   "output": "mana_crystal",
+   "count": 1,
+   "pattern": [
+    " S ",
+    "SDS",
+    " S "
+   ],
+   "key": {
+    "S": "item:negative_shard",
+    "D": "DIAMOND"
+   }
+  },
+  {
+   "id": "abyssal_blade",
+   "type": "SHAPED",
+   "output": "abyssal_blade",
+   "count": 1,
+   "pattern": [
+    " I ",
+    " I ",
+    "CS "
+   ],
+   "key": {
+    "I": "item:abyssal_ingot",
+    "C": "item:core_cinder_matriarch",
+    "S": "STICK"
+   }
+  },
+  {
+   "id": "negative_plate_head",
+   "type": "SHAPED",
+   "output": "negative_plate_head",
+   "count": 1,
+   "pattern": [
+    "III",
+    "I I"
+   ],
+   "key": {
+    "I": "item:abyssal_ingot"
+   }
+  },
+  {
+   "id": "negative_plate_chest",
+   "type": "SHAPED",
+   "output": "negative_plate_chest",
+   "count": 1,
+   "pattern": [
+    "I I",
+    "ICI",
+    "III"
+   ],
+   "key": {
+    "I": "item:abyssal_ingot",
+    "C": "item:core_hollow_king"
+   }
+  },
+  {
+   "id": "negative_plate_legs",
+   "type": "SHAPED",
+   "output": "negative_plate_legs",
+   "count": 1,
+   "pattern": [
+    "III",
+    "I I",
+    "I I"
+   ],
+   "key": {
+    "I": "item:abyssal_ingot"
+   }
+  },
+  {
+   "id": "negative_plate_feet",
+   "type": "SHAPED",
+   "output": "negative_plate_feet",
+   "count": 1,
+   "pattern": [
+    "I I",
+    "I I"
+   ],
+   "key": {
+    "I": "item:abyssal_ingot"
+   }
+  },
+  {
+   "id": "wraithweave_head",
+   "type": "SHAPED",
+   "output": "wraithweave_head",
+   "count": 1,
+   "pattern": [
+    "LIL",
+    "L L"
+   ],
+   "key": {
+    "L": "LEATHER",
+    "I": "item:abyssal_ingot"
+   }
+  },
+  {
+   "id": "wraithweave_chest",
+   "type": "SHAPED",
+   "output": "wraithweave_chest",
+   "count": 1,
+   "pattern": [
+    "L L",
+    "LCL",
+    "LIL"
+   ],
+   "key": {
+    "L": "LEATHER",
+    "I": "item:abyssal_ingot",
+    "C": "item:core_stormcaller"
+   }
+  },
+  {
+   "id": "wraithweave_legs",
+   "type": "SHAPED",
+   "output": "wraithweave_legs",
+   "count": 1,
+   "pattern": [
+    "LIL",
+    "L L",
+    "L L"
+   ],
+   "key": {
+    "L": "LEATHER",
+    "I": "item:abyssal_ingot"
+   }
+  },
+  {
+   "id": "wraithweave_feet",
+   "type": "SHAPED",
+   "output": "wraithweave_feet",
+   "count": 1,
+   "pattern": [
+    "L L",
+    "I I"
+   ],
+   "key": {
+    "L": "LEATHER",
+    "I": "item:abyssal_ingot"
+   }
+  },
+  {
+   "id": "tome_lifesteal",
+   "type": "SHAPELESS",
+   "output": "tome_lifesteal",
+   "count": 1,
+   "ingredients": [
+    "BOOK",
+    "item:negative_shard",
+    "item:negative_shard",
+    "item:core_blood_duchess"
+   ]
+  },
+  {
+   "id": "tome_venomous",
+   "type": "SHAPELESS",
+   "output": "tome_venomous",
+   "count": 1,
+   "ingredients": [
+    "BOOK",
+    "item:negative_shard",
+    "item:negative_shard",
+    "SPIDER_EYE",
+    "FERMENTED_SPIDER_EYE"
+   ]
+  },
+  {
+   "id": "tome_executioner",
+   "type": "SHAPELESS",
+   "output": "tome_executioner",
+   "count": 1,
+   "ingredients": [
+    "BOOK",
+    "item:negative_shard",
+    "item:negative_shard",
+    "item:core_void_warden"
+   ]
+  },
+  {
+   "id": "tome_bulwark",
+   "type": "SHAPELESS",
+   "output": "tome_bulwark",
+   "count": 1,
+   "ingredients": [
+    "BOOK",
+    "item:negative_shard",
+    "item:negative_shard",
+    "item:core_frostbound_colossus"
+   ]
+  },
+  {
+   "id": "tome_fleetfoot",
+   "type": "SHAPELESS",
+   "output": "tome_fleetfoot",
+   "count": 1,
+   "ingredients": [
+    "BOOK",
+    "item:negative_shard",
+    "item:negative_shard",
+    "SUGAR",
+    "FEATHER"
+   ]
+  },
+  {
+   "id": "tome_vitality",
+   "type": "SHAPELESS",
+   "output": "tome_vitality",
+   "count": 1,
+   "ingredients": [
+    "BOOK",
+    "item:negative_shard",
+    "item:negative_shard",
+    "GOLDEN_APPLE"
+   ]
+  },
+  {
+   "id": "potion_mending",
+   "type": "SHAPELESS",
+   "output": "potion_mending",
+   "count": 1,
+   "ingredients": [
+    "GLASS_BOTTLE",
+    "item:negative_shard",
+    "GLISTERING_MELON_SLICE",
+    "GOLDEN_CARROT"
+   ]
+  },
+  {
+   "id": "potion_fury",
+   "type": "SHAPELESS",
+   "output": "potion_fury",
+   "count": 1,
+   "ingredients": [
+    "GLASS_BOTTLE",
+    "item:negative_shard",
+    "BLAZE_POWDER",
+    "SUGAR"
+   ]
+  },
+  {
+   "id": "potion_shadows",
+   "type": "SHAPELESS",
+   "output": "potion_shadows",
+   "count": 1,
+   "ingredients": [
+    "GLASS_BOTTLE",
+    "item:negative_shard",
+    "INK_SAC",
+    "PHANTOM_MEMBRANE"
+   ]
+  },
+  {
+   "id": "potion_warding",
+   "type": "SHAPELESS",
+   "output": "potion_warding",
+   "count": 1,
+   "ingredients": [
+    "GLASS_BOTTLE",
+    "item:negative_shard",
+    "MAGMA_CREAM",
+    "IRON_INGOT"
+   ]
+  },
+  {
+   "id": "rune_shadow",
+   "type": "SHAPELESS",
+   "output": "rune_shadow",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_shadow",
+    "item:fragment_shadow",
+    "item:fragment_shadow",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_fire",
+   "type": "SHAPELESS",
+   "output": "rune_fire",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_fire",
+    "item:fragment_fire",
+    "item:fragment_fire",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_ice",
+   "type": "SHAPELESS",
+   "output": "rune_ice",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_ice",
+    "item:fragment_ice",
+    "item:fragment_ice",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_storm",
+   "type": "SHAPELESS",
+   "output": "rune_storm",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_storm",
+    "item:fragment_storm",
+    "item:fragment_storm",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_blood",
+   "type": "SHAPELESS",
+   "output": "rune_blood",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_blood",
+    "item:fragment_blood",
+    "item:fragment_blood",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_void",
+   "type": "SHAPELESS",
+   "output": "rune_void",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_void",
+    "item:fragment_void",
+    "item:fragment_void",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_light",
+   "type": "SHAPELESS",
+   "output": "rune_light",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_light",
+    "item:fragment_light",
+    "item:fragment_light",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_dragon",
+   "type": "SHAPELESS",
+   "output": "rune_dragon",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_dragon",
+    "item:fragment_dragon",
+    "item:fragment_dragon",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_earth",
+   "type": "SHAPELESS",
+   "output": "rune_earth",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_earth",
+    "item:fragment_earth",
+    "item:fragment_earth",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_venom",
+   "type": "SHAPELESS",
+   "output": "rune_venom",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_venom",
+    "item:fragment_venom",
+    "item:fragment_venom",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_necro",
+   "type": "SHAPELESS",
+   "output": "rune_necro",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_necro",
+    "item:fragment_necro",
+    "item:fragment_necro",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_iron",
+   "type": "SHAPELESS",
+   "output": "rune_iron",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_iron",
+    "item:fragment_iron",
+    "item:fragment_iron",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_tide",
+   "type": "SHAPELESS",
+   "output": "rune_tide",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_tide",
+    "item:fragment_tide",
+    "item:fragment_tide",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_gale",
+   "type": "SHAPELESS",
+   "output": "rune_gale",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_gale",
+    "item:fragment_gale",
+    "item:fragment_gale",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_dune",
+   "type": "SHAPELESS",
+   "output": "rune_dune",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_dune",
+    "item:fragment_dune",
+    "item:fragment_dune",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_spirit",
+   "type": "SHAPELESS",
+   "output": "rune_spirit",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_spirit",
+    "item:fragment_spirit",
+    "item:fragment_spirit",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_time",
+   "type": "SHAPELESS",
+   "output": "rune_time",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_time",
+    "item:fragment_time",
+    "item:fragment_time",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_chaos",
+   "type": "SHAPELESS",
+   "output": "rune_chaos",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_chaos",
+    "item:fragment_chaos",
+    "item:fragment_chaos",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_beast",
+   "type": "SHAPELESS",
+   "output": "rune_beast",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_beast",
+    "item:fragment_beast",
+    "item:fragment_beast",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  },
+  {
+   "id": "rune_moon",
+   "type": "SHAPELESS",
+   "output": "rune_moon",
+   "count": 1,
+   "ingredients": [
+    "item:fragment_moon",
+    "item:fragment_moon",
+    "item:fragment_moon",
+    "item:abyssal_ingot",
+    "item:mana_crystal"
+   ]
+  }
+ ],
+ "enchants": [
+  {
+   "id": "lifesteal",
+   "name": "Lifesteal",
+   "desc": "Heal for a share of the damage you deal.",
+   "target": "WEAPON",
+   "maxLevel": 3,
+   "perLevel": 0.04
+  },
+  {
+   "id": "venomous",
+   "name": "Venomous",
+   "desc": "Hits sometimes poison the target.",
+   "target": "WEAPON",
+   "maxLevel": 3,
+   "perLevel": 0.1
+  },
+  {
+   "id": "executioner",
+   "name": "Executioner",
+   "desc": "Deal more damage to targets below 35% health.",
+   "target": "WEAPON",
+   "maxLevel": 3,
+   "perLevel": 0.08
+  },
+  {
+   "id": "bulwark",
+   "name": "Bulwark",
+   "desc": "Take less damage from other players.",
+   "target": "ARMOR",
+   "maxLevel": 3,
+   "perLevel": 0.03
+  },
+  {
+   "id": "fleetfoot",
+   "name": "Fleetfoot",
+   "desc": "Move faster.",
+   "target": "BOOTS",
+   "maxLevel": 3,
+   "perLevel": 0.04
+  },
+  {
+   "id": "vitality",
+   "name": "Vitality",
+   "desc": "Gain extra health.",
+   "target": "CHESTPLATE",
+   "maxLevel": 3,
+   "perLevel": 2.0
+  }
+ ],
+ "sets": [
+  {
+   "id": "negative_plate",
+   "name": "Negative Plate",
+   "desc": "Heavy plate of abyssal metal. Full set: more health and knockback resistance.",
+   "bonus": [
+    {
+     "type": "P_ATTR",
+     "attribute": "max_health",
+     "amount": 4,
+     "op": "ADD"
+    },
+    {
+     "type": "P_ATTR",
+     "attribute": "knockback_resistance",
+     "amount": 0.1,
+     "op": "ADD"
+    }
+   ]
+  },
+  {
+   "id": "wraithweave",
+   "name": "Wraithweave",
+   "desc": "Light armor stitched with abyssal thread. Full set: much faster.",
+   "bonus": [
+    {
+     "type": "P_ATTR",
+     "attribute": "movement_speed",
+     "amount": 0.06,
+     "op": "MULT"
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "d_kill_1",
+   "period": "DAILY",
+   "name": "First Blood",
+   "counter": "kills",
+   "target": 1,
+   "coins": 40,
+   "shards": 0
+  },
+  {
+   "id": "d_kill_3",
+   "period": "DAILY",
+   "name": "Bloodied",
+   "counter": "kills",
+   "target": 3,
+   "coins": 90,
+   "shards": 1
+  },
+  {
+   "id": "d_cast_20",
+   "period": "DAILY",
+   "name": "Spellwork",
+   "counter": "casts",
+   "target": 20,
+   "coins": 60,
+   "shards": 0
+  },
+  {
+   "id": "d_cast_50",
+   "period": "DAILY",
+   "name": "Channeler",
+   "counter": "casts",
+   "target": 50,
+   "coins": 110,
+   "shards": 1
+  },
+  {
+   "id": "d_boss_dmg",
+   "period": "DAILY",
+   "name": "Giant's Bane",
+   "counter": "boss_damage",
+   "target": 500,
+   "coins": 120,
+   "shards": 1
+  },
+  {
+   "id": "d_play_30",
+   "period": "DAILY",
+   "name": "Half an Hour",
+   "counter": "playtime_min",
+   "target": 30,
+   "coins": 50,
+   "shards": 0
+  },
+  {
+   "id": "d_play_60",
+   "period": "DAILY",
+   "name": "Dedicated",
+   "counter": "playtime_min",
+   "target": 60,
+   "coins": 100,
+   "shards": 0
+  },
+  {
+   "id": "d_craft_2",
+   "period": "DAILY",
+   "name": "Artisan",
+   "counter": "crafts",
+   "target": 2,
+   "coins": 70,
+   "shards": 0
+  },
+  {
+   "id": "d_arena_3",
+   "period": "DAILY",
+   "name": "Arena Regular",
+   "counter": "arena_kills",
+   "target": 3,
+   "coins": 90,
+   "shards": 1
+  },
+  {
+   "id": "d_streak_3",
+   "period": "DAILY",
+   "name": "On a Roll",
+   "counter": "streak_max",
+   "target": 3,
+   "coins": 100,
+   "shards": 1
+  },
+  {
+   "id": "w_kill_15",
+   "period": "WEEKLY",
+   "name": "Reaper",
+   "counter": "kills",
+   "target": 15,
+   "coins": 450,
+   "shards": 3
+  },
+  {
+   "id": "w_boss_2",
+   "period": "WEEKLY",
+   "name": "Boss Hunter",
+   "counter": "boss_kills",
+   "target": 2,
+   "coins": 600,
+   "shards": 4
+  },
+  {
+   "id": "w_cast_300",
+   "period": "WEEKLY",
+   "name": "Archmage",
+   "counter": "casts",
+   "target": 300,
+   "coins": 400,
+   "shards": 2
+  },
+  {
+   "id": "w_play_300",
+   "period": "WEEKLY",
+   "name": "Long Haul",
+   "counter": "playtime_min",
+   "target": 300,
+   "coins": 350,
+   "shards": 2
+  },
+  {
+   "id": "w_craft_10",
+   "period": "WEEKLY",
+   "name": "Master Artisan",
+   "counter": "crafts",
+   "target": 10,
+   "coins": 400,
+   "shards": 3
+  },
+  {
+   "id": "w_arena_15",
+   "period": "WEEKLY",
+   "name": "Gladiator",
+   "counter": "arena_kills",
+   "target": 15,
+   "coins": 500,
+   "shards": 3
+  },
+  {
+   "id": "w_coins_1000",
+   "period": "WEEKLY",
+   "name": "Treasure Hunter",
+   "counter": "coins_earned",
+   "target": 1000,
+   "coins": 300,
+   "shards": 2
+  },
+  {
+   "id": "w_tourney",
+   "period": "WEEKLY",
+   "name": "Contender",
+   "counter": "tournaments_joined",
+   "target": 1,
+   "coins": 350,
+   "shards": 2
+  }
+ ],
+ "achievements": [
+  {
+   "id": "first_blood",
+   "name": "First Blood",
+   "desc": "Win your first counted fight.",
+   "counter": "kills",
+   "target": 1,
+   "coins": 50,
+   "shards": 0
+  },
+  {
+   "id": "slayer",
+   "name": "Slayer",
+   "desc": "Win 50 counted fights.",
+   "counter": "kills",
+   "target": 50,
+   "coins": 300,
+   "shards": 3
+  },
+  {
+   "id": "executioner",
+   "name": "Executioner",
+   "desc": "Win 250 counted fights.",
+   "counter": "kills",
+   "target": 250,
+   "coins": 1000,
+   "shards": 8
+  },
+  {
+   "id": "unstoppable",
+   "name": "Unstoppable",
+   "desc": "Reach a kill streak of 10.",
+   "counter": "streak_max",
+   "target": 10,
+   "coins": 500,
+   "shards": 4
+  },
+  {
+   "id": "full_power",
+   "name": "Full Power",
+   "desc": "Reach 10 mana.",
+   "counter": "mana_max",
+   "target": 10,
+   "coins": 400,
+   "shards": 3
+  },
+  {
+   "id": "mastery",
+   "name": "Origin Mastery",
+   "desc": "Unlock all 10 abilities of an Origin.",
+   "counter": "abilities_unlocked",
+   "target": 10,
+   "coins": 400,
+   "shards": 3
+  },
+  {
+   "id": "giant_slayer",
+   "name": "Giant Slayer",
+   "desc": "Help defeat a world boss.",
+   "counter": "boss_kills",
+   "target": 1,
+   "coins": 300,
+   "shards": 3
+  },
+  {
+   "id": "boss_hunter",
+   "name": "Boss Hunter",
+   "desc": "Help defeat 5 world bosses.",
+   "counter": "boss_kills",
+   "target": 5,
+   "coins": 800,
+   "shards": 6
+  },
+  {
+   "id": "wealthy",
+   "name": "Wealthy",
+   "desc": "Earn 5000 coins in total.",
+   "counter": "coins_earned",
+   "target": 5000,
+   "coins": 400,
+   "shards": 3
+  },
+  {
+   "id": "artisan",
+   "name": "Artisan",
+   "desc": "Craft 25 custom items.",
+   "counter": "crafts",
+   "target": 25,
+   "coins": 400,
+   "shards": 3
+  },
+  {
+   "id": "enchanter",
+   "name": "Enchanter",
+   "desc": "Apply 5 enchantment tomes.",
+   "counter": "enchants",
+   "target": 5,
+   "coins": 350,
+   "shards": 3
+  },
+  {
+   "id": "upgrader",
+   "name": "Honed",
+   "desc": "Use 5 upgrade runes.",
+   "counter": "upgrades",
+   "target": 5,
+   "coins": 350,
+   "shards": 3
+  },
+  {
+   "id": "arena_regular",
+   "name": "Arena Regular",
+   "desc": "Win 25 arena fights.",
+   "counter": "arena_kills",
+   "target": 25,
+   "coins": 400,
+   "shards": 3
+  },
+  {
+   "id": "champion",
+   "name": "Champion",
+   "desc": "Win a tournament.",
+   "counter": "tournament_wins",
+   "target": 1,
+   "coins": 1000,
+   "shards": 8
+  },
+  {
+   "id": "caster",
+   "name": "Caster",
+   "desc": "Cast 500 abilities.",
+   "counter": "casts",
+   "target": 500,
+   "coins": 300,
+   "shards": 2
+  },
+  {
+   "id": "veteran",
+   "name": "Veteran",
+   "desc": "Play for 20 hours.",
+   "counter": "playtime_min",
+   "target": 1200,
+   "coins": 600,
+   "shards": 4
+  }
+ ],
+ "events": [
+  {
+   "id": "blood_moon",
+   "name": "Blood Moon",
+   "desc": "The sky turns red: coins from kills are doubled and bounties pay double.",
+   "minutes": 30,
+   "multipliers": {
+    "coins": 2.0,
+    "bounty": 2.0
+   },
+   "spawnBoss": false
+  },
+  {
+   "id": "shard_rush",
+   "name": "Shard Rush",
+   "desc": "Negative Shards drop three times as often.",
+   "minutes": 30,
+   "multipliers": {
+    "shards": 3.0
+   },
+   "spawnBoss": false
+  },
+  {
+   "id": "fortunes_hour",
+   "name": "Fortune's Hour",
+   "desc": "Daily rewards and quest rewards are doubled.",
+   "minutes": 45,
+   "multipliers": {
+    "daily": 2.0,
+    "quest": 2.0
+   },
+   "spawnBoss": false
+  },
+  {
+   "id": "boss_hunt",
+   "name": "Boss Hunt",
+   "desc": "A boss rises now, and boss loot is doubled for the hour.",
+   "minutes": 60,
+   "multipliers": {
+    "boss_loot": 2.0
+   },
+   "spawnBoss": true
+  },
+  {
+   "id": "crimson_tide",
+   "name": "Crimson Tide",
+   "desc": "Coins and shards from fights are boosted by half.",
+   "minutes": 40,
+   "multipliers": {
+    "coins": 1.5,
+    "shards": 1.5
+   },
+   "spawnBoss": false
+  }
+ ]
+}

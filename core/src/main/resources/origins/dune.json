@@ -1,0 +1,306 @@
+{
+  "id": "dune",
+  "name": "Dune",
+  "color": "#c2a14a",
+  "tagline": "The desert keeps its own.",
+  "playstyle": "Trapper. Blind and bog down enemies, then pick them apart while they struggle.",
+  "strengths": [
+    "Superb at trapping and slowing",
+    "Strong on sand and in daylight"
+  ],
+  "weaknesses": [
+    {
+      "text": "Weakened and slowed in snow",
+      "effect": {
+        "type": "P_ENV",
+        "condition": "IN_SNOW",
+        "status": [
+          {
+            "effect": "slowness",
+            "amp": 1
+          },
+          {
+            "effect": "weakness",
+            "amp": 0
+          }
+        ]
+      }
+    },
+    {
+      "text": "Slowed in the rain",
+      "effect": {
+        "type": "P_ENV",
+        "condition": "IN_RAIN",
+        "status": [
+          {
+            "effect": "slowness",
+            "amp": 0
+          }
+        ]
+      }
+    }
+  ],
+  "fx": {
+    "particle": "ASH",
+    "particle2": "CLOUD",
+    "sound": "entity.husk.ambient"
+  },
+  "weapon": {
+    "id": "sandstorm_khopesh",
+    "name": "Sandstorm Khopesh"
+  },
+  "abilities": [
+    {
+      "id": "dune_desert_born",
+      "slot": 1,
+      "name": "Desert Born",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "On sand you are quick and hardy, and fire barely scorches you.",
+      "effects": [
+        {
+          "type": "P_ENV",
+          "condition": "ON_SAND",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 1
+            },
+            {
+              "effect": "resistance",
+              "amp": 0
+            }
+          ]
+        },
+        {
+          "type": "P_DMG_TAKEN",
+          "cause": "FIRE",
+          "mult": 0.7
+        }
+      ]
+    },
+    {
+      "id": "dune_sand_blast",
+      "slot": 2,
+      "name": "Sand Blast",
+      "class": "OFFENSE",
+      "cooldown": 8,
+      "description": "Hurl a wave of stinging sand that blinds.",
+      "effects": [
+        {
+          "type": "CONE",
+          "range": 7,
+          "angle": 60,
+          "dmg": 3,
+          "status": [
+            {
+              "effect": "blindness",
+              "amp": 0,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dune_dune_dash",
+      "slot": 3,
+      "name": "Dune Dash",
+      "class": "MOVEMENT",
+      "cooldown": 9,
+      "description": "Skim forward over the ground in a spray of sand that slows pursuers.",
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 8
+        },
+        {
+          "type": "TRAIL",
+          "duration": 4,
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 0,
+              "dur": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dune_quicksand",
+      "slot": 4,
+      "name": "Quicksand",
+      "class": "UTILITY",
+      "cooldown": 20,
+      "description": "Turn the ground to quicksand under a target area.",
+      "effects": [
+        {
+          "type": "ZONE",
+          "radius": 4,
+          "duration": 6,
+          "at": "TARGET",
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 3,
+              "dur": 2
+            },
+            {
+              "effect": "mining_fatigue",
+              "amp": 0,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dune_sand_armor",
+      "slot": 5,
+      "name": "Sand Armor",
+      "class": "DEFENSE",
+      "cooldown": 24,
+      "description": "Whirl sand into a shell around you.",
+      "effects": [
+        {
+          "type": "SHIELD",
+          "absorb": 8,
+          "duration": 8
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 0,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dune_scorpion_sting",
+      "slot": 6,
+      "name": "Scorpion Sting",
+      "class": "OFFENSE",
+      "cooldown": 10,
+      "description": "Fire a venom-tipped barb that poisons and slows.",
+      "effects": [
+        {
+          "type": "PROJECTILE",
+          "dmg": 3,
+          "speed": 2.2,
+          "range": 20,
+          "status": [
+            {
+              "effect": "poison",
+              "amp": 1,
+              "dur": 4
+            },
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dune_mirage",
+      "slot": 7,
+      "name": "Mirage",
+      "class": "UTILITY",
+      "cooldown": 26,
+      "description": "Leave a shimmering copy of yourself and slip away.",
+      "effects": [
+        {
+          "type": "DECOY",
+          "duration": 6
+        },
+        {
+          "type": "BLINK",
+          "range": 8
+        }
+      ]
+    },
+    {
+      "id": "dune_sandstorm",
+      "slot": 8,
+      "name": "Sandstorm",
+      "class": "OFFENSE",
+      "cooldown": 18,
+      "description": "Whip up a blinding storm that scours and slows all inside.",
+      "effects": [
+        {
+          "type": "ZONE",
+          "radius": 6,
+          "duration": 7,
+          "tick_dmg": 1,
+          "at": "SELF",
+          "status": [
+            {
+              "effect": "blindness",
+              "amp": 0,
+              "dur": 3
+            },
+            {
+              "effect": "slowness",
+              "amp": 0,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dune_sun_scorch",
+      "slot": 9,
+      "name": "Sun Scorch",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Under the sun, your blows hit harder.",
+      "effects": [
+        {
+          "type": "P_DMG_DEALT",
+          "condition": "DAY",
+          "mult": 1.1
+        }
+      ]
+    },
+    {
+      "id": "dune_sunken_tomb",
+      "slot": 10,
+      "name": "Sunken Tomb",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Seize a distant enemy and drop a tomb of sand on them, blinding and bogging down everything nearby.",
+      "effects": [
+        {
+          "type": "ROOT",
+          "range": 16,
+          "duration": 3
+        },
+        {
+          "type": "BURST",
+          "radius": 7,
+          "dmg": 8,
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 3,
+              "dur": 5
+            },
+            {
+              "effect": "blindness",
+              "amp": 0,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

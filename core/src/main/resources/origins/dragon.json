@@ -1,0 +1,262 @@
+{
+  "id": "dragon",
+  "name": "Dragon",
+  "color": "#6b0f1a",
+  "tagline": "Ancient. Scaled. Unmoved.",
+  "playstyle": "Heavy hitter. Soak punishment, breathe fire, and crush enemies with devastating area attacks.",
+  "strengths": [
+    "Huge health pool and thick armor",
+    "Strong area damage with fire"
+  ],
+  "weaknesses": [
+    {
+      "text": "Heavy: 8% slower movement",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "movement_speed",
+        "amount": -0.08,
+        "op": "MULT"
+      }
+    },
+    {
+      "text": "Hates water: weakened while in it",
+      "effect": {
+        "type": "P_ENV",
+        "condition": "IN_WATER",
+        "status": [
+          {
+            "effect": "slowness",
+            "amp": 0
+          }
+        ]
+      }
+    }
+  ],
+  "fx": {
+    "particle": "DRAGON_BREATH",
+    "particle2": "FLAME",
+    "sound": "entity.ender_dragon.growl"
+  },
+  "weapon": {
+    "id": "dragon_greatsword",
+    "name": "Dragon Greatsword"
+  },
+  "abilities": [
+    {
+      "id": "dragon_dragon_hide",
+      "slot": 1,
+      "name": "Dragon Hide",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Thick scales turn aside blades and blows.",
+      "effects": [
+        {
+          "type": "P_ATTR",
+          "attribute": "armor",
+          "amount": 3,
+          "op": "ADD"
+        },
+        {
+          "type": "P_ATTR",
+          "attribute": "knockback_resistance",
+          "amount": 0.3,
+          "op": "ADD"
+        }
+      ]
+    },
+    {
+      "id": "dragon_dragon_breath",
+      "slot": 2,
+      "name": "Dragon Breath",
+      "class": "OFFENSE",
+      "cooldown": 12,
+      "description": "Exhale a cone of searing dragonfire.",
+      "effects": [
+        {
+          "type": "CONE",
+          "range": 8,
+          "angle": 40,
+          "dmg": 5,
+          "ignite": 4
+        }
+      ]
+    },
+    {
+      "id": "dragon_wingbeat",
+      "slot": 3,
+      "name": "Wingbeat",
+      "class": "MOVEMENT",
+      "cooldown": 8,
+      "description": "One mighty wingbeat launches you into the air.",
+      "effects": [
+        {
+          "type": "LEAP",
+          "up": 1.5,
+          "fwd": 1.2
+        }
+      ]
+    },
+    {
+      "id": "dragon_scaled_fortitude",
+      "slot": 4,
+      "name": "Scaled Fortitude",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Your massive frame holds extra life.",
+      "effects": [
+        {
+          "type": "P_ATTR",
+          "attribute": "max_health",
+          "amount": 6,
+          "op": "ADD"
+        }
+      ]
+    },
+    {
+      "id": "dragon_wing_guard",
+      "slot": 5,
+      "name": "Wing Guard",
+      "class": "DEFENSE",
+      "cooldown": 24,
+      "description": "Fold your wings around you, absorbing harm and flinging back anything too close.",
+      "effects": [
+        {
+          "type": "SHIELD",
+          "absorb": 8,
+          "duration": 8
+        },
+        {
+          "type": "PUSH",
+          "radius": 4,
+          "strength": 1.5
+        }
+      ]
+    },
+    {
+      "id": "dragon_tail_sweep",
+      "slot": 6,
+      "name": "Tail Sweep",
+      "class": "OFFENSE",
+      "cooldown": 10,
+      "description": "Whip your tail in a crushing circle.",
+      "effects": [
+        {
+          "type": "BURST",
+          "radius": 4,
+          "dmg": 5,
+          "kb": 2
+        }
+      ]
+    },
+    {
+      "id": "dragon_dragon_s_sight",
+      "slot": 7,
+      "name": "Dragon's Sight",
+      "class": "UTILITY",
+      "cooldown": 20,
+      "description": "See in the dark and mark a distant foe for the hunt.",
+      "effects": [
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "night_vision",
+              "amp": 0,
+              "dur": 12
+            }
+          ]
+        },
+        {
+          "type": "MARK",
+          "range": 25,
+          "duration": 8,
+          "bonus_pct": 20
+        }
+      ]
+    },
+    {
+      "id": "dragon_glide",
+      "slot": 8,
+      "name": "Glide",
+      "class": "MOVEMENT",
+      "cooldown": 18,
+      "description": "Spread your wings to sail on the wind.",
+      "effects": [
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "slow_falling",
+              "amp": 0,
+              "dur": 10
+            },
+            {
+              "effect": "speed",
+              "amp": 1,
+              "dur": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dragon_dragonblood",
+      "slot": 9,
+      "name": "Dragonblood",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "When badly wounded, ancient blood rises in your veins.",
+      "effects": [
+        {
+          "type": "P_LOW_HP",
+          "threshold": 0.35,
+          "status": [
+            {
+              "effect": "regeneration",
+              "amp": 1,
+              "dur": 6
+            },
+            {
+              "effect": "strength",
+              "amp": 0,
+              "dur": 8
+            }
+          ],
+          "internal_cd": 90
+        }
+      ]
+    },
+    {
+      "id": "dragon_ancient_wrath",
+      "slot": 10,
+      "name": "Ancient Wrath",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Unleash the full fury of an ancient wyrm: a world-shaking blast of fire that leaves you hardened.",
+      "effects": [
+        {
+          "type": "BURST",
+          "radius": 9,
+          "dmg": 8,
+          "kb": 3,
+          "ignite": 6
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "strength",
+              "amp": 1,
+              "dur": 8
+            },
+            {
+              "effect": "resistance",
+              "amp": 0,
+              "dur": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

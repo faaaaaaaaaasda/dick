@@ -1,0 +1,263 @@
+{
+  "id": "spirit",
+  "name": "Spirit",
+  "color": "#9fb8c8",
+  "tagline": "Neither here nor gone.",
+  "playstyle": "Ghost. Hard to hit, hard to pin, and haunting enemies to wear them down.",
+  "strengths": [
+    "Evasive and resistant to projectiles",
+    "Wears enemies down with haunting effects"
+  ],
+  "weaknesses": [
+    {
+      "text": "Insubstantial: loses 2 hearts of maximum health",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "max_health",
+        "amount": -4,
+        "op": "ADD"
+      }
+    },
+    {
+      "text": "Takes 40% more lightning damage",
+      "effect": {
+        "type": "P_DMG_TAKEN",
+        "cause": "LIGHTNING",
+        "mult": 1.4
+      }
+    }
+  ],
+  "fx": {
+    "particle": "ENCHANT",
+    "particle2": "SOUL",
+    "sound": "entity.vex.ambient"
+  },
+  "weapon": {
+    "id": "wraith_katana",
+    "name": "Wraith Katana"
+  },
+  "abilities": [
+    {
+      "id": "spirit_ethereal",
+      "slot": 1,
+      "name": "Ethereal",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Your body is half-there: falls and arrows barely hurt you.",
+      "effects": [
+        {
+          "type": "P_DMG_TAKEN",
+          "cause": "FALL",
+          "mult": 0.5
+        },
+        {
+          "type": "P_DMG_TAKEN",
+          "cause": "PROJECTILE",
+          "mult": 0.8
+        }
+      ]
+    },
+    {
+      "id": "spirit_soul_slash",
+      "slot": 2,
+      "name": "Soul Slash",
+      "class": "OFFENSE",
+      "cooldown": 8,
+      "description": "Flash through enemies as a streak of pale light, cutting each in turn.",
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 6,
+          "dmg": 4
+        }
+      ]
+    },
+    {
+      "id": "spirit_phase_walk",
+      "slot": 3,
+      "name": "Phase Walk",
+      "class": "MOVEMENT",
+      "cooldown": 12,
+      "description": "Drift through space to a point you can see.",
+      "effects": [
+        {
+          "type": "BLINK",
+          "range": 14
+        }
+      ]
+    },
+    {
+      "id": "spirit_haunting",
+      "slot": 4,
+      "name": "Haunting",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Your touch leaves a clinging chill that sometimes saps speed and strength.",
+      "effects": [
+        {
+          "type": "P_ON_HIT",
+          "chance": 0.2,
+          "target_status": [
+            {
+              "effect": "slowness",
+              "amp": 0,
+              "dur": 3
+            },
+            {
+              "effect": "weakness",
+              "amp": 0,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spirit_ghostform",
+      "slot": 5,
+      "name": "Ghostform",
+      "class": "DEFENSE",
+      "cooldown": 50,
+      "description": "Turn fully spectral for a moment, untouchable, and glide away.",
+      "effects": [
+        {
+          "type": "INVULN",
+          "duration": 1.5
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 1,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spirit_wail",
+      "slot": 6,
+      "name": "Wail",
+      "class": "OFFENSE",
+      "cooldown": 15,
+      "description": "Scream a keening note that hurts, shoves and sickens.",
+      "effects": [
+        {
+          "type": "CONE",
+          "range": 9,
+          "angle": 80,
+          "dmg": 4,
+          "kb": 1.5,
+          "status": [
+            {
+              "effect": "nausea",
+              "amp": 0,
+              "dur": 4
+            },
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spirit_possession",
+      "slot": 7,
+      "name": "Possession",
+      "class": "UTILITY",
+      "cooldown": 30,
+      "description": "Seize a distant foe and trade places with them.",
+      "effects": [
+        {
+          "type": "SWAP",
+          "range": 16
+        }
+      ]
+    },
+    {
+      "id": "spirit_vengeful_spirits",
+      "slot": 8,
+      "name": "Vengeful Spirits",
+      "class": "OFFENSE",
+      "cooldown": 36,
+      "description": "Call restless spirits that fly at your foes.",
+      "effects": [
+        {
+          "type": "SUMMON",
+          "mob": "VEX",
+          "count": 2,
+          "duration": 20
+        }
+      ]
+    },
+    {
+      "id": "spirit_lingering_soul",
+      "slot": 9,
+      "name": "Lingering Soul",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Each kill leaves a trace of life that quickens and heals you.",
+      "effects": [
+        {
+          "type": "P_ON_KILL",
+          "heal": 3,
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 1,
+              "dur": 5
+            },
+            {
+              "effect": "regeneration",
+              "amp": 0,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spirit_banshee_s_cry",
+      "slot": 10,
+      "name": "Banshee's Cry",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Let out a terrible shriek that blasts, blinds and slows all around you as you fade from sight.",
+      "effects": [
+        {
+          "type": "BURST",
+          "radius": 10,
+          "dmg": 7,
+          "kb": 2,
+          "status": [
+            {
+              "effect": "darkness",
+              "amp": 0,
+              "dur": 6
+            },
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 5
+            }
+          ]
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "invisibility",
+              "amp": 0,
+              "dur": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "id": "shadow",
+  "name": "Shadow",
+  "color": "#3b2a5a",
+  "tagline": "Strike unseen, vanish unharmed.",
+  "playstyle": "Assassin. Hunt in darkness, burst a target from stealth, then slip away before anyone can answer.",
+  "strengths": [
+    "Devastating burst damage from stealth",
+    "Slippery and hard to pin down in the dark"
+  ],
+  "weaknesses": [
+    {
+      "text": "Weakened and slowed in direct sunlight",
+      "effect": {
+        "type": "P_ENV",
+        "condition": "IN_SUNLIGHT",
+        "status": [
+          {
+            "effect": "weakness",
+            "amp": 0
+          },
+          {
+            "effect": "slowness",
+            "amp": 0
+          }
+        ]
+      }
+    },
+    {
+      "text": "Takes 25% more magic damage",
+      "effect": {
+        "type": "P_DMG_TAKEN",
+        "cause": "MAGIC",
+        "mult": 1.25
+      }
+    }
+  ],
+  "fx": {
+    "particle": "LARGE_SMOKE",
+    "particle2": "SQUID_INK",
+    "sound": "entity.enderman.teleport"
+  },
+  "weapon": {
+    "id": "shadow_blade",
+    "name": "Shadow Blade"
+  },
+  "abilities": [
+    {
+      "id": "shadow_umbral_veil",
+      "slot": 1,
+      "name": "Umbral Veil",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Darkness folds around you, sharpening your senses and quickening your step.",
+      "effects": [
+        {
+          "type": "P_ENV",
+          "condition": "IN_DARKNESS",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 0
+            },
+            {
+              "effect": "night_vision",
+              "amp": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shadow_shadow_strike",
+      "slot": 2,
+      "name": "Shadow Strike",
+      "class": "OFFENSE",
+      "cooldown": 8,
+      "description": "Lunge through your enemies in a streak of black, cutting each one you pass.",
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 5,
+          "dmg": 4
+        }
+      ]
+    },
+    {
+      "id": "shadow_shade_step",
+      "slot": 3,
+      "name": "Shade Step",
+      "class": "MOVEMENT",
+      "cooldown": 10,
+      "description": "Dissolve into shadow and reform further along your line of sight.",
+      "effects": [
+        {
+          "type": "BLINK",
+          "range": 10
+        }
+      ]
+    },
+    {
+      "id": "shadow_nightstalker",
+      "slot": 4,
+      "name": "Nightstalker",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Your blows land harder while the moon is up.",
+      "effects": [
+        {
+          "type": "P_DMG_DEALT",
+          "condition": "NIGHT",
+          "mult": 1.15
+        }
+      ]
+    },
+    {
+      "id": "shadow_dusk_cloak",
+      "slot": 5,
+      "name": "Dusk Cloak",
+      "class": "DEFENSE",
+      "cooldown": 25,
+      "description": "Wrap yourself in twilight, vanishing from sight while the dark toughens your skin.",
+      "effects": [
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "invisibility",
+              "amp": 0,
+              "dur": 6
+            },
+            {
+              "effect": "resistance",
+              "amp": 0,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shadow_knife_flurry",
+      "slot": 6,
+      "name": "Knife Flurry",
+      "class": "OFFENSE",
+      "cooldown": 14,
+      "description": "Hurl a fan of spectral blades that cuts and slows everything in front of you.",
+      "effects": [
+        {
+          "type": "CONE",
+          "range": 6,
+          "angle": 60,
+          "dmg": 6,
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shadow_dread_mark",
+      "slot": 7,
+      "name": "Dread Mark",
+      "class": "UTILITY",
+      "cooldown": 20,
+      "description": "Brand a victim with a mark of fear; every wound you deal to them cuts deeper.",
+      "effects": [
+        {
+          "type": "MARK",
+          "range": 20,
+          "duration": 8,
+          "bonus_pct": 25
+        }
+      ]
+    },
+    {
+      "id": "shadow_shadow_decoy",
+      "slot": 8,
+      "name": "Shadow Decoy",
+      "class": "UTILITY",
+      "cooldown": 30,
+      "description": "Leave a living silhouette behind to draw the blades meant for you.",
+      "effects": [
+        {
+          "type": "DECOY",
+          "duration": 5
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 1,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shadow_soul_siphon",
+      "slot": 9,
+      "name": "Soul Siphon",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Each kill feeds the dark inside you, restoring you and quickening your feet.",
+      "effects": [
+        {
+          "type": "P_ON_KILL",
+          "heal": 4,
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 1,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shadow_eclipse",
+      "slot": 10,
+      "name": "Eclipse",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Snuff out the light in a great radius, blinding and slowing all caught inside as you surge forth.",
+      "effects": [
+        {
+          "type": "BURST",
+          "radius": 8,
+          "dmg": 8,
+          "status": [
+            {
+              "effect": "darkness",
+              "amp": 0,
+              "dur": 5
+            },
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 2,
+              "dur": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

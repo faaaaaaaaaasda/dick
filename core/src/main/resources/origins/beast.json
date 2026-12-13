@@ -1,0 +1,256 @@
+{
+  "id": "beast",
+  "name": "Beast",
+  "color": "#5c3b1e",
+  "tagline": "Run, and I will enjoy the hunt.",
+  "playstyle": "Hunter. Chase down prey with speed and bite, call allies, and mark targets to track them.",
+  "strengths": [
+    "Fast and tough with wolves at your side",
+    "Excellent at hunting down one target"
+  ],
+  "weaknesses": [
+    {
+      "text": "Takes 30% more fire damage",
+      "effect": {
+        "type": "P_DMG_TAKEN",
+        "cause": "FIRE",
+        "mult": 1.3
+      }
+    },
+    {
+      "text": "Unarmored instincts: loses 2 points of armor",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "armor",
+        "amount": -2,
+        "op": "ADD"
+      }
+    }
+  ],
+  "fx": {
+    "particle": "CRIT",
+    "particle2": "SWEEP_ATTACK",
+    "sound": "entity.wolf.growl"
+  },
+  "weapon": {
+    "id": "primal_claws",
+    "name": "Primal Claws"
+  },
+  "abilities": [
+    {
+      "id": "beast_predator_s_instinct",
+      "slot": 1,
+      "name": "Predator's Instinct",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "You run faster than prey, and see clearly in the dark of night.",
+      "effects": [
+        {
+          "type": "P_ATTR",
+          "attribute": "movement_speed",
+          "amount": 0.1,
+          "op": "MULT"
+        },
+        {
+          "type": "P_ENV",
+          "condition": "NIGHT",
+          "status": [
+            {
+              "effect": "night_vision",
+              "amp": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beast_savage_bite",
+      "slot": 2,
+      "name": "Savage Bite",
+      "class": "OFFENSE",
+      "cooldown": 6,
+      "description": "Lunge and sink your teeth into whatever is in front of you.",
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 4,
+          "dmg": 3
+        }
+      ]
+    },
+    {
+      "id": "beast_pounce",
+      "slot": 3,
+      "name": "Pounce",
+      "class": "MOVEMENT",
+      "cooldown": 9,
+      "description": "Spring at your target and land on them hard.",
+      "effects": [
+        {
+          "type": "LEAP",
+          "up": 0.9,
+          "fwd": 1.8,
+          "slam_radius": 2,
+          "slam_dmg": 3
+        }
+      ]
+    },
+    {
+      "id": "beast_thick_hide",
+      "slot": 4,
+      "name": "Thick Hide",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "A heavy pelt and strong body give you extra health.",
+      "effects": [
+        {
+          "type": "P_ATTR",
+          "attribute": "max_health",
+          "amount": 4,
+          "op": "ADD"
+        }
+      ]
+    },
+    {
+      "id": "beast_feral_roar",
+      "slot": 5,
+      "name": "Feral Roar",
+      "class": "UTILITY",
+      "cooldown": 26,
+      "description": "Bellow a roar that frightens and slows everyone near you.",
+      "effects": [
+        {
+          "type": "AREA_DEBUFF",
+          "radius": 8,
+          "status": [
+            {
+              "effect": "weakness",
+              "amp": 0,
+              "dur": 5
+            },
+            {
+              "effect": "slowness",
+              "amp": 0,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beast_rend",
+      "slot": 6,
+      "name": "Rend",
+      "class": "OFFENSE",
+      "cooldown": 12,
+      "description": "Tear at everything in front of you with your claws, leaving bleeding wounds.",
+      "effects": [
+        {
+          "type": "CONE",
+          "range": 4,
+          "angle": 90,
+          "dmg": 5,
+          "status": [
+            {
+              "effect": "poison",
+              "amp": 0,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beast_pack_call",
+      "slot": 7,
+      "name": "Pack Call",
+      "class": "OFFENSE",
+      "cooldown": 36,
+      "description": "Howl to bring your wolf pack to fight beside you.",
+      "effects": [
+        {
+          "type": "SUMMON",
+          "mob": "WOLF",
+          "count": 3,
+          "duration": 20
+        }
+      ]
+    },
+    {
+      "id": "beast_tracker_s_mark",
+      "slot": 8,
+      "name": "Tracker's Mark",
+      "class": "UTILITY",
+      "cooldown": 20,
+      "description": "Catch your prey's scent and mark them from a long way off.",
+      "effects": [
+        {
+          "type": "MARK",
+          "range": 30,
+          "duration": 10,
+          "bonus_pct": 20
+        }
+      ]
+    },
+    {
+      "id": "beast_adrenaline",
+      "slot": 9,
+      "name": "Adrenaline",
+      "class": "DEFENSE",
+      "cooldown": 30,
+      "description": "A rush of adrenaline makes you faster, tougher and quick to heal.",
+      "effects": [
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 1,
+              "dur": 6
+            },
+            {
+              "effect": "resistance",
+              "amp": 0,
+              "dur": 6
+            },
+            {
+              "effect": "regeneration",
+              "amp": 0,
+              "dur": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beast_apex_predator",
+      "slot": 10,
+      "name": "Apex Predator",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Become the top of the food chain: stronger and faster, with a ferocious lunge.",
+      "effects": [
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "strength",
+              "amp": 1,
+              "dur": 10
+            },
+            {
+              "effect": "speed",
+              "amp": 2,
+              "dur": 10
+            }
+          ]
+        },
+        {
+          "type": "DASH",
+          "dist": 8,
+          "dmg": 6
+        }
+      ]
+    }
+  ]
+}

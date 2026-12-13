@@ -1,0 +1,134 @@
+name: NegativeSMP
+version: 1.0.0
+main: net.negativesmp.plugin.NegativePlugin
+api-version: '1.21'
+description: 20 Origins, 200 abilities, 20 exclusive weapons and a competitive mana progression system.
+authors: [NEGATIVE SMP]
+commands:
+  negative:
+    description: NEGATIVE SMP information and admin commands
+    usage: /negative help
+    aliases: [neg]
+  origin:
+    description: Choose or view your Origin
+    usage: /origin
+  origins:
+    description: Browse all Origins
+    usage: /origins
+  mana:
+    description: View your mana and next unlock
+    usage: /mana
+  abilities:
+    description: Open the ability menu
+    usage: /abilities
+    aliases: [powers, skills]
+  balance:
+    description: Show your coins
+    usage: /balance
+    aliases: [bal]
+  pay:
+    description: Pay coins to a player
+    usage: /pay <player> <amount>
+  daily:
+    description: Claim your daily reward
+    usage: /daily
+  bounty:
+    description: Place a bounty on a player
+    usage: /bounty <player> <amount>
+  team:
+    description: Create and manage teams and alliances
+    usage: /team <create|invite|accept|leave|kick|leader|disband|ally|unally|info>
+  recipes:
+    description: Browse the custom crafting recipes
+    usage: /recipes
+  quests:
+    description: Daily and weekly quests
+    usage: /quests
+  achievements:
+    description: View your achievements
+    usage: /achievements
+  event:
+    description: Show the current server event
+    usage: /event
+  arena:
+    description: Practice PvP arenas
+    usage: /arena <list|join|leave>
+  tournament:
+    description: Join a PvP tournament
+    usage: /tournament <join|leave|info>
+  trade:
+    description: Trade items and coins with another player
+    usage: /trade <player>
+  shop:
+    description: The player marketplace
+    usage: /shop [sell <price>|mine]
+    aliases: [market]
+  spawn:
+    description: Teleport to spawn
+    usage: /spawn
+  boss:
+    description: Show the current world boss
+    usage: /boss
+  claim:
+    description: Claim and protect land
+    usage: /claim <claim|unclaim|trust|untrust|info>
+permissions:
+  negative.use:
+    description: Use the player commands
+    default: true
+  negative.admin:
+    description: All NEGATIVE SMP admin commands
+    default: op
+    children:
+      negative.admin.reload: true
+      negative.admin.mana: true
+      negative.admin.origin: true
+      negative.admin.ability: true
+      negative.admin.weapon: true
+      negative.admin.player: true
+      negative.admin.coins: true
+      negative.admin.boss: true
+      negative.admin.event: true
+      negative.admin.arena: true
+      negative.admin.tournament: true
+      negative.admin.spawn: true
+      negative.claim.bypass: true
+  negative.admin.reload:
+    description: /negative reload
+    default: op
+  negative.admin.mana:
+    description: /negative mana ...
+    default: op
+  negative.admin.origin:
+    description: /negative origin ...
+    default: op
+  negative.admin.ability:
+    description: /negative ability ...
+    default: op
+  negative.admin.weapon:
+    description: /negative weapon ...
+    default: op
+  negative.admin.player:
+    description: /negative player info and /negative stats <player>
+    default: op
+  negative.admin.coins:
+    description: /negative coins ...
+    default: op
+  negative.admin.boss:
+    description: /negative boss spawn|despawn
+    default: op
+  negative.admin.event:
+    description: /negative event start|stop
+    default: op
+  negative.admin.arena:
+    description: /negative arena ...
+    default: op
+  negative.admin.tournament:
+    description: /negative tournament ...
+    default: op
+  negative.admin.spawn:
+    description: /negative spawn build
+    default: op
+  negative.claim.bypass:
+    description: Ignore land claims and spawn protection
+    default: op

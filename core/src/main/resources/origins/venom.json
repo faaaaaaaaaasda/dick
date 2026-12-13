@@ -1,0 +1,316 @@
+{
+  "id": "venom",
+  "name": "Venom",
+  "color": "#3d7a2a",
+  "tagline": "A slow death is still a death.",
+  "playstyle": "Attrition fighter. Poison enemies, cloud the battlefield, and win once the toxins take hold.",
+  "strengths": [
+    "Strong damage over time",
+    "Immune to poison"
+  ],
+  "weaknesses": [
+    {
+      "text": "Frail: loses 1 heart of maximum health",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "max_health",
+        "amount": -2,
+        "op": "ADD"
+      }
+    },
+    {
+      "text": "Takes 30% more fire damage",
+      "effect": {
+        "type": "P_DMG_TAKEN",
+        "cause": "FIRE",
+        "mult": 1.3
+      }
+    }
+  ],
+  "fx": {
+    "particle": "WARPED_SPORE",
+    "particle2": "SPORE_BLOSSOM_AIR",
+    "sound": "entity.witch.throw"
+  },
+  "weapon": {
+    "id": "vipers_fang",
+    "name": "Viper's Fang"
+  },
+  "abilities": [
+    {
+      "id": "venom_toxic_blood",
+      "slot": 1,
+      "name": "Toxic Blood",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Poison cannot hurt you, and your strikes sometimes envenom the target.",
+      "effects": [
+        {
+          "type": "P_DMG_TAKEN",
+          "cause": "POISON",
+          "mult": 0
+        },
+        {
+          "type": "P_ON_HIT",
+          "chance": 0.25,
+          "target_status": [
+            {
+              "effect": "poison",
+              "amp": 0,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "venom_venom_spit",
+      "slot": 2,
+      "name": "Venom Spit",
+      "class": "OFFENSE",
+      "cooldown": 7,
+      "description": "Spit a glob of caustic venom that poisons what it hits.",
+      "effects": [
+        {
+          "type": "PROJECTILE",
+          "dmg": 3,
+          "speed": 1.8,
+          "range": 22,
+          "status": [
+            {
+              "effect": "poison",
+              "amp": 1,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "venom_serpent_dash",
+      "slot": 3,
+      "name": "Serpent Dash",
+      "class": "MOVEMENT",
+      "cooldown": 9,
+      "description": "Slither forward in a blur, striking anything you pass.",
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 6,
+          "dmg": 2
+        }
+      ]
+    },
+    {
+      "id": "venom_neurotoxin",
+      "slot": 4,
+      "name": "Neurotoxin",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Some of your hits seep numbing toxin that saps speed and strength.",
+      "effects": [
+        {
+          "type": "P_ON_HIT",
+          "chance": 0.2,
+          "target_status": [
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 3
+            },
+            {
+              "effect": "weakness",
+              "amp": 0,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "venom_antivenom_veil",
+      "slot": 5,
+      "name": "Antivenom Veil",
+      "class": "DEFENSE",
+      "cooldown": 22,
+      "description": "Purge every affliction and toughen against what comes next.",
+      "effects": [
+        {
+          "type": "CLEANSE"
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "regeneration",
+              "amp": 1,
+              "dur": 5
+            },
+            {
+              "effect": "resistance",
+              "amp": 0,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "venom_toxic_cloud",
+      "slot": 6,
+      "name": "Toxic Cloud",
+      "class": "OFFENSE",
+      "cooldown": 18,
+      "description": "Release a drifting green cloud that poisons and slows everything in it.",
+      "effects": [
+        {
+          "type": "ZONE",
+          "radius": 5,
+          "duration": 8,
+          "tick_dmg": 0.8,
+          "at": "TARGET",
+          "status": [
+            {
+              "effect": "poison",
+              "amp": 0,
+              "dur": 3
+            },
+            {
+              "effect": "slowness",
+              "amp": 0,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "venom_creeping_rot",
+      "slot": 7,
+      "name": "Creeping Rot",
+      "class": "UTILITY",
+      "cooldown": 20,
+      "description": "Rot spreads from you, withering enemies and gnawing at their hunger.",
+      "effects": [
+        {
+          "type": "AREA_DEBUFF",
+          "radius": 7,
+          "status": [
+            {
+              "effect": "wither",
+              "amp": 0,
+              "dur": 4
+            },
+            {
+              "effect": "hunger",
+              "amp": 2,
+              "dur": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "venom_spider_climb",
+      "slot": 8,
+      "name": "Spider Climb",
+      "class": "MOVEMENT",
+      "cooldown": 14,
+      "description": "Scuttle up and across with a long, quick bound.",
+      "effects": [
+        {
+          "type": "LEAP",
+          "up": 1,
+          "fwd": 1.8
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 1,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "venom_lethal_dose",
+      "slot": 9,
+      "name": "Lethal Dose",
+      "class": "OFFENSE",
+      "cooldown": 15,
+      "description": "Fire a concentrated dart of toxin that poisons and weakens its target.",
+      "effects": [
+        {
+          "type": "PROJECTILE",
+          "dmg": 4,
+          "speed": 2,
+          "range": 28,
+          "status": [
+            {
+              "effect": "poison",
+              "amp": 2,
+              "dur": 5
+            },
+            {
+              "effect": "weakness",
+              "amp": 0,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "venom_plague_bloom",
+      "slot": 10,
+      "name": "Plague Bloom",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Bloom a vast blight of poison and sickness while you grow stronger in it.",
+      "effects": [
+        {
+          "type": "ZONE",
+          "radius": 8,
+          "duration": 10,
+          "tick_dmg": 1,
+          "at": "SELF",
+          "status": [
+            {
+              "effect": "poison",
+              "amp": 1,
+              "dur": 4
+            },
+            {
+              "effect": "nausea",
+              "amp": 0,
+              "dur": 4
+            },
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "regeneration",
+              "amp": 1,
+              "dur": 8
+            },
+            {
+              "effect": "resistance",
+              "amp": 0,
+              "dur": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

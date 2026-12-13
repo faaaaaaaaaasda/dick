@@ -1,0 +1,259 @@
+{
+  "id": "iron",
+  "name": "Iron",
+  "color": "#7f8791",
+  "tagline": "Bend, if you can.",
+  "playstyle": "Frontline guardian. Plated and immovable, punish attackers, and control the pace of the fight.",
+  "strengths": [
+    "The highest armor in the game",
+    "Reflects and absorbs enormous punishment"
+  ],
+  "weaknesses": [
+    {
+      "text": "Heavy: 12% slower movement",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "movement_speed",
+        "amount": -0.12,
+        "op": "MULT"
+      }
+    },
+    {
+      "text": "Rusts in the rain: weakened and slowed",
+      "effect": {
+        "type": "P_ENV",
+        "condition": "IN_RAIN",
+        "status": [
+          {
+            "effect": "slowness",
+            "amp": 0
+          },
+          {
+            "effect": "weakness",
+            "amp": 0
+          }
+        ]
+      }
+    }
+  ],
+  "fx": {
+    "particle": "CRIT",
+    "particle2": "SWEEP_ATTACK",
+    "sound": "block.anvil.land"
+  },
+  "weapon": {
+    "id": "ironclad_halberd",
+    "name": "Ironclad Halberd"
+  },
+  "abilities": [
+    {
+      "id": "iron_plated",
+      "slot": 1,
+      "name": "Plated",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Layers of forged plate turn almost any blow.",
+      "effects": [
+        {
+          "type": "P_ATTR",
+          "attribute": "armor",
+          "amount": 4,
+          "op": "ADD"
+        },
+        {
+          "type": "P_ATTR",
+          "attribute": "armor_toughness",
+          "amount": 2,
+          "op": "ADD"
+        }
+      ]
+    },
+    {
+      "id": "iron_shield_bash",
+      "slot": 2,
+      "name": "Shield Bash",
+      "class": "OFFENSE",
+      "cooldown": 8,
+      "description": "Slam forward with your shield, hurting and shoving back whoever is in front.",
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 4,
+          "dmg": 3
+        },
+        {
+          "type": "PUSH",
+          "radius": 3,
+          "strength": 1.5
+        }
+      ]
+    },
+    {
+      "id": "iron_forge_stride",
+      "slot": 3,
+      "name": "Forge Stride",
+      "class": "MOVEMENT",
+      "cooldown": 14,
+      "description": "Drive forward with the momentum of a loaded forge.",
+      "effects": [
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 1,
+              "dur": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iron_unyielding",
+      "slot": 4,
+      "name": "Unyielding",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "You will not be knocked off your feet.",
+      "effects": [
+        {
+          "type": "P_ATTR",
+          "attribute": "knockback_resistance",
+          "amount": 0.6,
+          "op": "ADD"
+        }
+      ]
+    },
+    {
+      "id": "iron_iron_bulwark",
+      "slot": 5,
+      "name": "Iron Bulwark",
+      "class": "DEFENSE",
+      "cooldown": 25,
+      "description": "Plant your guard and throw a share of every blow back at the attacker.",
+      "effects": [
+        {
+          "type": "REFLECT",
+          "duration": 3,
+          "ratio": 0.4
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "resistance",
+              "amp": 1,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iron_hammer_strike",
+      "slot": 6,
+      "name": "Hammer Strike",
+      "class": "OFFENSE",
+      "cooldown": 12,
+      "description": "Bring a hammer-blow down that cracks the ground and sends foes flying.",
+      "effects": [
+        {
+          "type": "BURST",
+          "radius": 4,
+          "dmg": 6,
+          "kb": 2
+        }
+      ]
+    },
+    {
+      "id": "iron_chain_hook",
+      "slot": 7,
+      "name": "Chain Hook",
+      "class": "UTILITY",
+      "cooldown": 24,
+      "description": "Cast out chains that drag nearby foes into your reach.",
+      "effects": [
+        {
+          "type": "PULL",
+          "radius": 6,
+          "strength": 2.2
+        }
+      ]
+    },
+    {
+      "id": "iron_steel_resolve",
+      "slot": 8,
+      "name": "Steel Resolve",
+      "class": "DEFENSE",
+      "cooldown": 28,
+      "description": "Harden your will and plating; shrug off harm and every curse.",
+      "effects": [
+        {
+          "type": "SHIELD",
+          "absorb": 10,
+          "duration": 10
+        },
+        {
+          "type": "CLEANSE"
+        }
+      ]
+    },
+    {
+      "id": "iron_counterstrike",
+      "slot": 9,
+      "name": "Counterstrike",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "When you land a blow, you sometimes steel yourself for the next.",
+      "effects": [
+        {
+          "type": "P_ON_HIT",
+          "chance": 0.25,
+          "self_status": [
+            {
+              "effect": "resistance",
+              "amp": 0,
+              "dur": 4
+            },
+            {
+              "effect": "strength",
+              "amp": 0,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iron_juggernaut",
+      "slot": 10,
+      "name": "Juggernaut",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Become an unstoppable engine of war, slamming everything nearby.",
+      "effects": [
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "resistance",
+              "amp": 2,
+              "dur": 10
+            },
+            {
+              "effect": "strength",
+              "amp": 1,
+              "dur": 10
+            }
+          ]
+        },
+        {
+          "type": "BURST",
+          "radius": 7,
+          "dmg": 8,
+          "kb": 3
+        }
+      ]
+    }
+  ]
+}

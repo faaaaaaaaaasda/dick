@@ -1,0 +1,86 @@
+# NEGATIVE SMP configuration. Run /negative reload after editing.
+
+mana:
+  min: 0
+  max: 10
+  kill-gain: 1            # mana for a counted player kill
+  death-loss: 1           # mana lost when a player kills you (counted kills only)
+  weapon-mana: 10         # mana at which your Origin weapon is issued (once per player per Origin)
+  # Mana needed for ability slot 1..10. Exactly 10 values, never decreasing. Unlocks are permanent.
+  unlock-at: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  anti-farm:
+    pair-cooldown-seconds: 1800     # the same killer -> victim pair counts once per 30 minutes
+    gain-window-seconds: 3600
+    max-gains-per-window: 6         # a killer can gain mana at most 6 times per hour
+    min-victim-alive-seconds: 60    # kills on players who just spawned or joined do not count
+    block-same-ip: true             # kills between players on the same network address do not count
+    victim-must-have-mana: false    # if true, killing a player with 0 mana gives nothing
+    symmetric-anti-farm: true       # kills that do not count also cost the victim nothing
+
+pvp:
+  combat-tag-seconds: 15
+  kill-combat-loggers: true         # logging out in combat kills you and credits your attacker
+  streak-announce-every: 5
+  bounty-per-streak: 50             # coins of bounty per streak point at each announced streak
+  kill-messages:
+    - "{killer} tore {victim} apart with {weapon}"
+    - "{victim} fell to {killer}'s {weapon}"
+    - "{killer} claimed {victim}'s mana with {weapon}"
+    - "{victim} was erased by {killer} using {weapon}"
+
+economy:
+  kill-reward: 20
+  daily-reward: 100
+  daily-streak-bonus: 10            # extra coins per consecutive day, up to 10 days
+  bounty-min: 50
+
+hud:
+  use-glyphs: true                  # needs the NEGATIVE SMP resource pack; false shows plain symbols
+  scoreboard: true
+
+teams:
+  max-members: 6
+
+claims:
+  max-chunks-per-player: 9
+  spawn-protect-radius: 64
+
+bosses:
+  enabled: true
+  auto-spawn-minutes: 90            # 0 turns automatic spawns off (admins can still use /negative boss spawn)
+  min-players-online: 3             # no automatic spawn below this many players
+  world: world
+  spawn-radius: 600                 # blocks around the world spawn (never closer than 100)
+  despawn-minutes: 25               # a boss nobody kills leaves after this long; 0 = never
+  health-per-extra-player: 0.1      # +10% health per player online beyond the first, capped at double
+  min-damage-fraction: 0.02         # share of the boss's health you must deal to earn loot
+  trophy-coins: 250                 # coins you get for turning in a Boss Trophy
+  heart-cap: 3                      # extra hearts one player can ever gain from Heart Crystals
+
+crafting:
+  shard-chance: 0.15                # chance a counted kill drops a Negative Shard
+  fragment-chance: 0.25             # chance a counted kill drops a Fragment of the victim's Origin
+
+upgrades:
+  max-level: 3                      # upgrade runes per ability
+  cooldown-reduction-per-level: 0.08
+
+events:
+  auto-minutes: 150                 # a random server event every 2.5 hours when players are online; 0 = off
+  min-players-online: 2
+
+tournament:
+  auto-minutes: 0                   # 0 = admins open tournaments with /negative tournament open
+  registration-seconds: 120
+  min-players: 2
+  max-seconds: 600
+  entry-fee: 0
+  prize: 500
+
+market:
+  tax: 0.05                         # share of each sale taken as tax
+  max-listings-per-player: 10
+
+spawn:
+  world: world
+  warmup-seconds: 5

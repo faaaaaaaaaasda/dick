@@ -1,0 +1,252 @@
+{
+  "id": "light",
+  "name": "Light",
+  "color": "#e8e0c0",
+  "tagline": "Where I stand, the dark must kneel.",
+  "playstyle": "Support fighter. Heal and cleanse yourself and allies, expose enemies, and punish from range.",
+  "strengths": [
+    "Heals allies and cleanses debuffs",
+    "Regenerates in daylight"
+  ],
+  "weaknesses": [
+    {
+      "text": "Weakened and slowed in darkness",
+      "effect": {
+        "type": "P_ENV",
+        "condition": "IN_DARKNESS",
+        "status": [
+          {
+            "effect": "weakness",
+            "amp": 0
+          },
+          {
+            "effect": "slowness",
+            "amp": 0
+          }
+        ]
+      }
+    },
+    {
+      "text": "Takes 60% more wither damage",
+      "effect": {
+        "type": "P_DMG_TAKEN",
+        "cause": "WITHER",
+        "mult": 1.6
+      }
+    }
+  ],
+  "fx": {
+    "particle": "END_ROD",
+    "particle2": "GLOW",
+    "sound": "block.beacon.activate"
+  },
+  "weapon": {
+    "id": "divine_blade",
+    "name": "Divine Blade"
+  },
+  "abilities": [
+    {
+      "id": "light_radiance",
+      "slot": 1,
+      "name": "Radiance",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Daylight knits your wounds.",
+      "effects": [
+        {
+          "type": "P_REGEN",
+          "condition": "DAY",
+          "hp_per_sec": 0.15
+        }
+      ]
+    },
+    {
+      "id": "light_smite",
+      "slot": 2,
+      "name": "Smite",
+      "class": "OFFENSE",
+      "cooldown": 9,
+      "description": "Call down a shaft of holy light that burns and reveals its target.",
+      "effects": [
+        {
+          "type": "BEAM",
+          "dmg": 5,
+          "range": 20,
+          "status": [
+            {
+              "effect": "glowing",
+              "amp": 0,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "light_sunstep",
+      "slot": 3,
+      "name": "Sunstep",
+      "class": "MOVEMENT",
+      "cooldown": 9,
+      "description": "Streak forward in a flash of gold, searing anything you cross.",
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 7,
+          "dmg": 2
+        }
+      ]
+    },
+    {
+      "id": "light_blessed_armor",
+      "slot": 4,
+      "name": "Blessed Armor",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "A faint halo hardens your guard against the heaviest blows.",
+      "effects": [
+        {
+          "type": "P_ATTR",
+          "attribute": "armor_toughness",
+          "amount": 4,
+          "op": "ADD"
+        }
+      ]
+    },
+    {
+      "id": "light_holy_ward",
+      "slot": 5,
+      "name": "Holy Ward",
+      "class": "DEFENSE",
+      "cooldown": 25,
+      "description": "Surround yourself in sacred light that absorbs harm and burns away every curse.",
+      "effects": [
+        {
+          "type": "SHIELD",
+          "absorb": 8,
+          "duration": 8
+        },
+        {
+          "type": "CLEANSE"
+        }
+      ]
+    },
+    {
+      "id": "light_radiant_burst",
+      "slot": 6,
+      "name": "Radiant Burst",
+      "class": "OFFENSE",
+      "cooldown": 15,
+      "description": "Release a blinding pulse of light that knocks enemies back.",
+      "effects": [
+        {
+          "type": "BURST",
+          "radius": 6,
+          "dmg": 5,
+          "kb": 1.5,
+          "status": [
+            {
+              "effect": "blindness",
+              "amp": 0,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "light_healing_light",
+      "slot": 7,
+      "name": "Healing Light",
+      "class": "UTILITY",
+      "cooldown": 28,
+      "description": "Pour soothing radiance over yourself and allies nearby.",
+      "effects": [
+        {
+          "type": "HEAL",
+          "amount": 6,
+          "radius": 6
+        }
+      ]
+    },
+    {
+      "id": "light_dawnstep",
+      "slot": 8,
+      "name": "Dawnstep",
+      "class": "MOVEMENT",
+      "cooldown": 18,
+      "description": "Move with the speed of sunrise, leaping lightly over obstacles.",
+      "effects": [
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 2,
+              "dur": 5
+            },
+            {
+              "effect": "jump_boost",
+              "amp": 0,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "light_purifying_presence",
+      "slot": 9,
+      "name": "Purifying Presence",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Allies near you recover steadily.",
+      "effects": [
+        {
+          "type": "P_AURA",
+          "radius": 6,
+          "target": "ALLY",
+          "status": [
+            {
+              "effect": "regeneration",
+              "amp": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "light_judgement",
+      "slot": 10,
+      "name": "Judgement",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Pass sentence from above: a piercing beam followed by a wave of holy force that weakens and exposes foes.",
+      "effects": [
+        {
+          "type": "BEAM",
+          "dmg": 9,
+          "range": 25,
+          "pierce": true
+        },
+        {
+          "type": "BURST",
+          "radius": 6,
+          "dmg": 4,
+          "status": [
+            {
+              "effect": "weakness",
+              "amp": 0,
+              "dur": 6
+            },
+            {
+              "effect": "glowing",
+              "amp": 0,
+              "dur": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

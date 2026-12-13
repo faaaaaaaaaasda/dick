@@ -1,0 +1,264 @@
+{
+  "id": "necro",
+  "name": "Necro",
+  "color": "#2a2a2a",
+  "tagline": "Death is a door. I hold the key.",
+  "playstyle": "Summoner. Raise undead, chain enemies in place, and cheat death when it comes for you.",
+  "strengths": [
+    "Summons that fight for you",
+    "Heals and empowers itself on kills"
+  ],
+  "weaknesses": [
+    {
+      "text": "Frail: loses 2 hearts of maximum health",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "max_health",
+        "amount": -4,
+        "op": "ADD"
+      }
+    },
+    {
+      "text": "Feeble: deals 1 less attack damage",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "attack_damage",
+        "amount": -1,
+        "op": "ADD"
+      }
+    }
+  ],
+  "fx": {
+    "particle": "SOUL",
+    "particle2": "SCULK_SOUL",
+    "sound": "entity.evoker.prepare_summon"
+  },
+  "weapon": {
+    "id": "gravebound_scepter",
+    "name": "Gravebound Scepter"
+  },
+  "abilities": [
+    {
+      "id": "necro_deathless",
+      "slot": 1,
+      "name": "Deathless",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Withering and venom find nothing living to feed on in you.",
+      "effects": [
+        {
+          "type": "P_DMG_TAKEN",
+          "cause": "WITHER",
+          "mult": 0
+        },
+        {
+          "type": "P_DMG_TAKEN",
+          "cause": "POISON",
+          "mult": 0
+        }
+      ]
+    },
+    {
+      "id": "necro_bone_legion",
+      "slot": 2,
+      "name": "Bone Legion",
+      "class": "OFFENSE",
+      "cooldown": 36,
+      "description": "Rattle up skeletal soldiers from the ground to fight at your side.",
+      "effects": [
+        {
+          "type": "SUMMON",
+          "mob": "SKELETON",
+          "count": 2,
+          "duration": 20
+        }
+      ]
+    },
+    {
+      "id": "necro_grave_step",
+      "slot": 3,
+      "name": "Grave Step",
+      "class": "MOVEMENT",
+      "cooldown": 10,
+      "description": "Slip through the grave and out again a short way off, moving quickly.",
+      "effects": [
+        {
+          "type": "BLINK",
+          "range": 8
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 1,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "necro_soul_harvest",
+      "slot": 4,
+      "name": "Soul Harvest",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Each soul you take mends you and steadies your hand.",
+      "effects": [
+        {
+          "type": "P_ON_KILL",
+          "heal": 6,
+          "status": [
+            {
+              "effect": "regeneration",
+              "amp": 0,
+              "dur": 6
+            },
+            {
+              "effect": "strength",
+              "amp": 0,
+              "dur": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "necro_bone_armor",
+      "slot": 5,
+      "name": "Bone Armor",
+      "class": "DEFENSE",
+      "cooldown": 22,
+      "description": "Bind shards of bone into a protective shell.",
+      "effects": [
+        {
+          "type": "SHIELD",
+          "absorb": 8,
+          "duration": 10
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "resistance",
+              "amp": 0,
+              "dur": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "necro_wither_touch",
+      "slot": 6,
+      "name": "Wither Touch",
+      "class": "OFFENSE",
+      "cooldown": 12,
+      "description": "Sweep a hand of decay through everything in front of you.",
+      "effects": [
+        {
+          "type": "CONE",
+          "range": 5,
+          "angle": 50,
+          "dmg": 4,
+          "status": [
+            {
+              "effect": "wither",
+              "amp": 1,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "necro_spectral_chains",
+      "slot": 7,
+      "name": "Spectral Chains",
+      "class": "UTILITY",
+      "cooldown": 20,
+      "description": "Ghostly chains lash out and hold a distant enemy in place.",
+      "effects": [
+        {
+          "type": "ROOT",
+          "range": 14,
+          "duration": 2.5
+        }
+      ]
+    },
+    {
+      "id": "necro_last_rites",
+      "slot": 8,
+      "name": "Last Rites",
+      "class": "DEFENSE",
+      "cooldown": 60,
+      "description": "Step half into death for a moment, untouchable, and return mended.",
+      "effects": [
+        {
+          "type": "INVULN",
+          "duration": 1.5
+        },
+        {
+          "type": "HEAL",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "id": "necro_undying_will",
+      "slot": 9,
+      "name": "Undying Will",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "On the edge of death, a shroud of spirit energy catches you and hurries you on.",
+      "effects": [
+        {
+          "type": "P_LOW_HP",
+          "threshold": 0.25,
+          "status": [
+            {
+              "effect": "absorption",
+              "amp": 2,
+              "dur": 10
+            },
+            {
+              "effect": "speed",
+              "amp": 1,
+              "dur": 6
+            }
+          ],
+          "internal_cd": 120
+        }
+      ]
+    },
+    {
+      "id": "necro_army_of_the_dead",
+      "slot": 10,
+      "name": "Army of the Dead",
+      "class": "OFFENSE",
+      "cooldown": 150,
+      "description": "Call a horde of the dead and loose a wave of withering energy as they rise.",
+      "effects": [
+        {
+          "type": "SUMMON",
+          "mob": "ZOMBIE",
+          "count": 4,
+          "duration": 30
+        },
+        {
+          "type": "BURST",
+          "radius": 6,
+          "dmg": 4,
+          "status": [
+            {
+              "effect": "wither",
+              "amp": 0,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

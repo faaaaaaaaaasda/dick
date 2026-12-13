@@ -1,0 +1,248 @@
+{
+  "id": "void",
+  "name": "Void",
+  "color": "#2b0a3d",
+  "tagline": "The edge of everything bites back.",
+  "playstyle": "Trickster. Blink through gaps, pull enemies out of position, and blunt hostile magic.",
+  "strengths": [
+    "Superb mobility and displacement",
+    "Resistant to magic and immune to falling"
+  ],
+  "weaknesses": [
+    {
+      "text": "Unstable: loses 1 heart of maximum health",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "max_health",
+        "amount": -2,
+        "op": "ADD"
+      }
+    },
+    {
+      "text": "Takes 40% more explosion damage",
+      "effect": {
+        "type": "P_DMG_TAKEN",
+        "cause": "EXPLOSION",
+        "mult": 1.4
+      }
+    }
+  ],
+  "fx": {
+    "particle": "PORTAL",
+    "particle2": "REVERSE_PORTAL",
+    "sound": "entity.enderman.teleport"
+  },
+  "weapon": {
+    "id": "void_dagger",
+    "name": "Void Dagger"
+  },
+  "abilities": [
+    {
+      "id": "void_void_touched",
+      "slot": 1,
+      "name": "Void Touched",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "The void holds you gently: falls cannot hurt you, and the End strengthens you.",
+      "effects": [
+        {
+          "type": "P_DMG_TAKEN",
+          "cause": "FALL",
+          "mult": 0
+        },
+        {
+          "type": "P_ENV",
+          "condition": "IN_END",
+          "status": [
+            {
+              "effect": "strength",
+              "amp": 0
+            },
+            {
+              "effect": "regeneration",
+              "amp": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "void_void_bolt",
+      "slot": 2,
+      "name": "Void Bolt",
+      "class": "OFFENSE",
+      "cooldown": 9,
+      "description": "Hurl a bolt of nothing that eats the light from its target.",
+      "effects": [
+        {
+          "type": "PROJECTILE",
+          "dmg": 5,
+          "speed": 2.4,
+          "range": 32,
+          "status": [
+            {
+              "effect": "darkness",
+              "amp": 0,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "void_rift_step",
+      "slot": 3,
+      "name": "Rift Step",
+      "class": "MOVEMENT",
+      "cooldown": 8,
+      "description": "Tear a rift and step through it to somewhere else.",
+      "effects": [
+        {
+          "type": "BLINK",
+          "range": 12
+        }
+      ]
+    },
+    {
+      "id": "void_null_field",
+      "slot": 4,
+      "name": "Null Field",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Hostile magic frays around you.",
+      "effects": [
+        {
+          "type": "P_DMG_TAKEN",
+          "cause": "MAGIC",
+          "mult": 0.7
+        }
+      ]
+    },
+    {
+      "id": "void_singularity_shell",
+      "slot": 5,
+      "name": "Singularity Shell",
+      "class": "DEFENSE",
+      "cooldown": 30,
+      "description": "Wrap yourself in a collapsing sphere that swallows incoming harm.",
+      "effects": [
+        {
+          "type": "SHIELD",
+          "absorb": 10,
+          "duration": 10
+        }
+      ]
+    },
+    {
+      "id": "void_rift_tear",
+      "slot": 6,
+      "name": "Rift Tear",
+      "class": "OFFENSE",
+      "cooldown": 16,
+      "description": "Slash a rip in space that cuts everything along its length.",
+      "effects": [
+        {
+          "type": "BEAM",
+          "dmg": 6,
+          "range": 18,
+          "pierce": true,
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 0,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "void_gravity_well",
+      "slot": 7,
+      "name": "Gravity Well",
+      "class": "UTILITY",
+      "cooldown": 22,
+      "description": "Open a pit in space that drags nearby creatures toward its center.",
+      "effects": [
+        {
+          "type": "PULL",
+          "radius": 9,
+          "strength": 1.8
+        }
+      ]
+    },
+    {
+      "id": "void_phase_slip",
+      "slot": 8,
+      "name": "Phase Slip",
+      "class": "DEFENSE",
+      "cooldown": 50,
+      "description": "Slip out of reality for a heartbeat and reappear a short distance away.",
+      "effects": [
+        {
+          "type": "INVULN",
+          "duration": 1.5
+        },
+        {
+          "type": "BLINK",
+          "range": 6
+        }
+      ]
+    },
+    {
+      "id": "void_void_hunger",
+      "slot": 9,
+      "name": "Void Hunger",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Each kill feeds an endless hunger, restoring you and wrapping you in a protective glow.",
+      "effects": [
+        {
+          "type": "P_ON_KILL",
+          "heal": 3,
+          "status": [
+            {
+              "effect": "absorption",
+              "amp": 1,
+              "dur": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "void_oblivion",
+      "slot": 10,
+      "name": "Oblivion",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Open a spreading abyss at your target; all caught in it are pulled in, blinded and slowed.",
+      "effects": [
+        {
+          "type": "ZONE",
+          "radius": 6,
+          "duration": 6,
+          "tick_dmg": 2,
+          "at": "TARGET",
+          "status": [
+            {
+              "effect": "darkness",
+              "amp": 0,
+              "dur": 3
+            },
+            {
+              "effect": "slowness",
+              "amp": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "type": "PULL",
+          "radius": 8,
+          "strength": 2
+        }
+      ]
+    }
+  ]
+}

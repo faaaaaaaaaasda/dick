@@ -1,0 +1,239 @@
+{
+  "id": "blood",
+  "name": "Blood",
+  "color": "#8b0000",
+  "tagline": "Every wound is a gift.",
+  "playstyle": "Duelist. Trade damage freely, drain life from enemies, and grow stronger the longer a fight lasts.",
+  "strengths": [
+    "Heals by hurting enemies",
+    "Extra health and kill-triggered power"
+  ],
+  "weaknesses": [
+    {
+      "text": "Thin skin: loses 2 points of armor",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "armor",
+        "amount": -2,
+        "op": "ADD"
+      }
+    },
+    {
+      "text": "Takes 15% more melee damage",
+      "effect": {
+        "type": "P_DMG_TAKEN",
+        "cause": "MELEE",
+        "mult": 1.15
+      }
+    }
+  ],
+  "fx": {
+    "particle": "DAMAGE_INDICATOR",
+    "particle2": "CRIMSON_SPORE",
+    "sound": "entity.witch.drink"
+  },
+  "weapon": {
+    "id": "blood_reaper",
+    "name": "Blood Reaper"
+  },
+  "abilities": [
+    {
+      "id": "blood_bloodlust",
+      "slot": 1,
+      "name": "Bloodlust",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "A kill floods you with vitality and the urge for more.",
+      "effects": [
+        {
+          "type": "P_ON_KILL",
+          "heal": 5,
+          "status": [
+            {
+              "effect": "strength",
+              "amp": 0,
+              "dur": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blood_crimson_slash",
+      "slot": 2,
+      "name": "Crimson Slash",
+      "class": "OFFENSE",
+      "cooldown": 8,
+      "description": "Rip a wide arc of crimson energy through everything in front of you.",
+      "effects": [
+        {
+          "type": "CONE",
+          "range": 5,
+          "angle": 70,
+          "dmg": 4
+        }
+      ]
+    },
+    {
+      "id": "blood_blood_rush",
+      "slot": 3,
+      "name": "Blood Rush",
+      "class": "MOVEMENT",
+      "cooldown": 12,
+      "description": "Surge forward on a tide of your own blood, faster than anyone should move.",
+      "effects": [
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 2,
+              "dur": 5
+            }
+          ]
+        },
+        {
+          "type": "DASH",
+          "dist": 5
+        }
+      ]
+    },
+    {
+      "id": "blood_thick_blood",
+      "slot": 4,
+      "name": "Thick Blood",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Your veins run deep, granting extra health.",
+      "effects": [
+        {
+          "type": "P_ATTR",
+          "attribute": "max_health",
+          "amount": 3,
+          "op": "ADD"
+        }
+      ]
+    },
+    {
+      "id": "blood_sanguine_ward",
+      "slot": 5,
+      "name": "Sanguine Ward",
+      "class": "DEFENSE",
+      "cooldown": 24,
+      "description": "Bind a barrier from your own blood that shields you and closes wounds.",
+      "effects": [
+        {
+          "type": "SHIELD",
+          "absorb": 8,
+          "duration": 8
+        },
+        {
+          "type": "HEAL",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "blood_vampiric_touch",
+      "slot": 6,
+      "name": "Vampiric Touch",
+      "class": "OFFENSE",
+      "cooldown": 12,
+      "description": "Rend the life from everything close to you and keep a share for yourself.",
+      "effects": [
+        {
+          "type": "LIFE_DRAIN",
+          "radius": 5,
+          "dmg": 4,
+          "heal_ratio": 0.75
+        }
+      ]
+    },
+    {
+      "id": "blood_blood_scent",
+      "slot": 7,
+      "name": "Blood Scent",
+      "class": "UTILITY",
+      "cooldown": 30,
+      "description": "Taste the blood in the air and mark every living thing around you.",
+      "effects": [
+        {
+          "type": "AREA_DEBUFF",
+          "radius": 12,
+          "status": [
+            {
+              "effect": "glowing",
+              "amp": 0,
+              "dur": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blood_open_wounds",
+      "slot": 8,
+      "name": "Open Wounds",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Your strikes sometimes tear wounds that keep bleeding.",
+      "effects": [
+        {
+          "type": "P_ON_HIT",
+          "chance": 0.3,
+          "target_status": [
+            {
+              "effect": "poison",
+              "amp": 0,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blood_crimson_leap",
+      "slot": 9,
+      "name": "Crimson Leap",
+      "class": "MOVEMENT",
+      "cooldown": 15,
+      "description": "Bound at your prey and crash down with a bloody impact.",
+      "effects": [
+        {
+          "type": "LEAP",
+          "up": 1.1,
+          "fwd": 1.4,
+          "slam_radius": 3,
+          "slam_dmg": 3
+        }
+      ]
+    },
+    {
+      "id": "blood_blood_moon",
+      "slot": 10,
+      "name": "Blood Moon",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Bathe the area in red light, draining life and sapping the strength of all who stand in it.",
+      "effects": [
+        {
+          "type": "LIFE_DRAIN",
+          "radius": 8,
+          "dmg": 7,
+          "heal_ratio": 0.8
+        },
+        {
+          "type": "AREA_DEBUFF",
+          "radius": 8,
+          "status": [
+            {
+              "effect": "weakness",
+              "amp": 0,
+              "dur": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

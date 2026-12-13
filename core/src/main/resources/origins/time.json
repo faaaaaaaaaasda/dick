@@ -1,0 +1,279 @@
+{
+  "id": "time",
+  "name": "Time",
+  "color": "#d4af37",
+  "tagline": "Every second is mine to spend.",
+  "playstyle": "Tempo fighter. Rewind mistakes, freeze enemies in place, and always act first.",
+  "strengths": [
+    "Undo mistakes with Rewind",
+    "Locks enemies down with slows and roots"
+  ],
+  "weaknesses": [
+    {
+      "text": "Out of sync: loses 1 heart of maximum health",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "max_health",
+        "amount": -2,
+        "op": "ADD"
+      }
+    },
+    {
+      "text": "Deals 1 less attack damage",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "attack_damage",
+        "amount": -1,
+        "op": "ADD"
+      }
+    }
+  ],
+  "fx": {
+    "particle": "ENCHANT",
+    "particle2": "END_ROD",
+    "sound": "block.bell.use"
+  },
+  "weapon": {
+    "id": "chrono_rapier",
+    "name": "Chrono Rapier"
+  },
+  "abilities": [
+    {
+      "id": "time_temporal_sense",
+      "slot": 1,
+      "name": "Temporal Sense",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Sometimes a strike lets you slip a heartbeat ahead, quickening your hands.",
+      "effects": [
+        {
+          "type": "P_ON_HIT",
+          "chance": 0.2,
+          "self_status": [
+            {
+              "effect": "haste",
+              "amp": 1,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time_time_slash",
+      "slot": 2,
+      "name": "Time Slash",
+      "class": "OFFENSE",
+      "cooldown": 8,
+      "description": "Slice through a moment and a person: a fast dash that is briefly untouchable.",
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 5,
+          "dmg": 4,
+          "invuln": 0.4
+        }
+      ]
+    },
+    {
+      "id": "time_rewind",
+      "slot": 3,
+      "name": "Rewind",
+      "class": "MOVEMENT",
+      "cooldown": 45,
+      "description": "Wind the clock back and return to where, and how, you were a few seconds ago.",
+      "effects": [
+        {
+          "type": "REWIND",
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "id": "time_haste_of_ages",
+      "slot": 4,
+      "name": "Haste of Ages",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "You simply move a little faster than the world.",
+      "effects": [
+        {
+          "type": "P_ATTR",
+          "attribute": "movement_speed",
+          "amount": 0.1,
+          "op": "MULT"
+        }
+      ]
+    },
+    {
+      "id": "time_stasis_field",
+      "slot": 5,
+      "name": "Stasis Field",
+      "class": "DEFENSE",
+      "cooldown": 30,
+      "description": "Slow the world around you to a crawl while you steel yourself.",
+      "effects": [
+        {
+          "type": "ZONE",
+          "radius": 5,
+          "duration": 6,
+          "at": "SELF",
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 3,
+              "dur": 2
+            },
+            {
+              "effect": "mining_fatigue",
+              "amp": 2,
+              "dur": 2
+            }
+          ]
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "resistance",
+              "amp": 1,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time_chrono_burst",
+      "slot": 6,
+      "name": "Chrono Burst",
+      "class": "OFFENSE",
+      "cooldown": 14,
+      "description": "Detonate a pulse of warped time that hurts and slows.",
+      "effects": [
+        {
+          "type": "BURST",
+          "radius": 5,
+          "dmg": 4,
+          "kb": 1,
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time_time_skip",
+      "slot": 7,
+      "name": "Time Skip",
+      "class": "MOVEMENT",
+      "cooldown": 14,
+      "description": "Skip a few moments ahead, appearing further along and moving fast.",
+      "effects": [
+        {
+          "type": "BLINK",
+          "range": 8
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time_borrowed_time",
+      "slot": 8,
+      "name": "Borrowed Time",
+      "class": "DEFENSE",
+      "cooldown": 40,
+      "description": "Draw on time you haven't earned yet to heal and harden.",
+      "effects": [
+        {
+          "type": "HEAL",
+          "amount": 5
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "absorption",
+              "amp": 1,
+              "dur": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time_temporal_lock",
+      "slot": 9,
+      "name": "Temporal Lock",
+      "class": "UTILITY",
+      "cooldown": 28,
+      "description": "Freeze a distant enemy in a single moment.",
+      "effects": [
+        {
+          "type": "ROOT",
+          "range": 12,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "time_time_stop",
+      "slot": 10,
+      "name": "Time Stop",
+      "class": "OFFENSE",
+      "cooldown": 150,
+      "description": "Halt the world for everyone but you: enemies crawl while you surge, and a pulse of stopped time strikes them.",
+      "effects": [
+        {
+          "type": "AREA_DEBUFF",
+          "radius": 10,
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 3,
+              "dur": 4
+            },
+            {
+              "effect": "mining_fatigue",
+              "amp": 2,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 2,
+              "dur": 6
+            },
+            {
+              "effect": "strength",
+              "amp": 1,
+              "dur": 6
+            }
+          ]
+        },
+        {
+          "type": "BURST",
+          "radius": 10,
+          "dmg": 4
+        }
+      ]
+    }
+  ]
+}

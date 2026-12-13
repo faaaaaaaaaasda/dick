@@ -1,0 +1,256 @@
+{
+  "id": "storm",
+  "name": "Storm",
+  "color": "#7aa5d6",
+  "tagline": "Call the sky down.",
+  "playstyle": "Skirmisher. Chain lightning through groups, dash between fights, and punish anyone standing close.",
+  "strengths": [
+    "Strong area damage and chaining lightning",
+    "Powerful during thunderstorms"
+  ],
+  "weaknesses": [
+    {
+      "text": "Takes 40% more lightning damage from stored charge",
+      "effect": {
+        "type": "P_DMG_TAKEN",
+        "cause": "LIGHTNING",
+        "mult": 1.4
+      }
+    },
+    {
+      "text": "Fragile frame: loses 2 hearts of maximum health",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "max_health",
+        "amount": -4,
+        "op": "ADD"
+      }
+    }
+  ],
+  "fx": {
+    "particle": "ELECTRIC_SPARK",
+    "particle2": "CLOUD",
+    "sound": "entity.lightning_bolt.thunder"
+  },
+  "weapon": {
+    "id": "thunder_spear",
+    "name": "Thunder Spear"
+  },
+  "abilities": [
+    {
+      "id": "storm_static_charge",
+      "slot": 1,
+      "name": "Static Charge",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Crackling energy clings to you and sometimes jolts those you hit.",
+      "effects": [
+        {
+          "type": "P_ON_HIT",
+          "chance": 0.2,
+          "target_status": [
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storm_lightning_bolt",
+      "slot": 2,
+      "name": "Lightning Bolt",
+      "class": "OFFENSE",
+      "cooldown": 10,
+      "description": "Strike a distant target with a bolt called straight from the sky.",
+      "effects": [
+        {
+          "type": "LIGHTNING",
+          "range": 24,
+          "dmg": 6
+        }
+      ]
+    },
+    {
+      "id": "storm_thunder_dash",
+      "slot": 3,
+      "name": "Thunder Dash",
+      "class": "MOVEMENT",
+      "cooldown": 8,
+      "description": "Become a bolt yourself, surging forward and shocking anything you pass.",
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 8,
+          "dmg": 3
+        }
+      ]
+    },
+    {
+      "id": "storm_stormborn",
+      "slot": 4,
+      "name": "Stormborn",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Rain and thunder feed your strength and speed.",
+      "effects": [
+        {
+          "type": "P_ENV",
+          "condition": "THUNDERSTORM",
+          "status": [
+            {
+              "effect": "strength",
+              "amp": 0
+            },
+            {
+              "effect": "speed",
+              "amp": 1
+            }
+          ]
+        },
+        {
+          "type": "P_ENV",
+          "condition": "IN_RAIN",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storm_static_barrier",
+      "slot": 5,
+      "name": "Static Barrier",
+      "class": "DEFENSE",
+      "cooldown": 26,
+      "description": "Surround yourself in crackling energy that throws a share of damage back at attackers.",
+      "effects": [
+        {
+          "type": "REFLECT",
+          "duration": 3,
+          "ratio": 0.4
+        }
+      ]
+    },
+    {
+      "id": "storm_chain_lightning",
+      "slot": 6,
+      "name": "Chain Lightning",
+      "class": "OFFENSE",
+      "cooldown": 18,
+      "description": "Loose a bolt that leaps from one enemy to the next.",
+      "effects": [
+        {
+          "type": "LIGHTNING",
+          "range": 20,
+          "dmg": 4,
+          "chain": 2
+        }
+      ]
+    },
+    {
+      "id": "storm_ion_pull",
+      "slot": 7,
+      "name": "Ion Pull",
+      "class": "UTILITY",
+      "cooldown": 20,
+      "description": "Charge the air so everything nearby is dragged toward you.",
+      "effects": [
+        {
+          "type": "PULL",
+          "radius": 8,
+          "strength": 1.5
+        }
+      ]
+    },
+    {
+      "id": "storm_skybound_leap",
+      "slot": 8,
+      "name": "Skybound Leap",
+      "class": "MOVEMENT",
+      "cooldown": 14,
+      "description": "Launch into the clouds and crash back down in a thunderclap.",
+      "effects": [
+        {
+          "type": "LEAP",
+          "up": 1.6,
+          "fwd": 1,
+          "slam_radius": 3,
+          "slam_dmg": 3
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "slow_falling",
+              "amp": 0,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storm_overcharge",
+      "slot": 9,
+      "name": "Overcharge",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "When badly hurt, the storm inside you breaks loose.",
+      "effects": [
+        {
+          "type": "P_LOW_HP",
+          "threshold": 0.3,
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 2,
+              "dur": 6
+            },
+            {
+              "effect": "strength",
+              "amp": 0,
+              "dur": 6
+            }
+          ],
+          "internal_cd": 90
+        }
+      ]
+    },
+    {
+      "id": "storm_tempest",
+      "slot": 10,
+      "name": "Tempest",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Summon a raging squall that pounds the area with lightning.",
+      "effects": [
+        {
+          "type": "ZONE",
+          "radius": 8,
+          "duration": 6,
+          "tick_dmg": 1,
+          "at": "SELF",
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "type": "LIGHTNING",
+          "range": 15,
+          "dmg": 3,
+          "chain": 2
+        }
+      ]
+    }
+  ]
+}

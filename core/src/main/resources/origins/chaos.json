@@ -1,0 +1,270 @@
+{
+  "id": "chaos",
+  "name": "Chaos",
+  "color": "#7b2d8e",
+  "tagline": "Order is a lie. Watch it break.",
+  "playstyle": "Disruptor. Unpredictable swaps, status effects and surprise damage that scramble enemy plans.",
+  "strengths": [
+    "Disrupts fights with swaps and nausea",
+    "Hits harder when wounded"
+  ],
+  "weaknesses": [
+    {
+      "text": "Unprotected: loses 2 points of armor",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "armor",
+        "amount": -2,
+        "op": "ADD"
+      }
+    },
+    {
+      "text": "Unstable: loses 1 heart of maximum health",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "max_health",
+        "amount": -2,
+        "op": "ADD"
+      }
+    }
+  ],
+  "fx": {
+    "particle": "WITCH",
+    "particle2": "FIREWORK",
+    "sound": "entity.illusioner.cast_spell"
+  },
+  "weapon": {
+    "id": "chaos_cleaver",
+    "name": "Chaos Cleaver"
+  },
+  "abilities": [
+    {
+      "id": "chaos_unstable",
+      "slot": 1,
+      "name": "Unstable",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Your hits warp reality: sometimes the target reels, and you get a burst of speed.",
+      "effects": [
+        {
+          "type": "P_ON_HIT",
+          "chance": 0.3,
+          "target_status": [
+            {
+              "effect": "nausea",
+              "amp": 0,
+              "dur": 3
+            }
+          ],
+          "self_status": [
+            {
+              "effect": "speed",
+              "amp": 1,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chaos_chaos_bolt",
+      "slot": 2,
+      "name": "Chaos Bolt",
+      "class": "OFFENSE",
+      "cooldown": 8,
+      "description": "Hurl a volatile bolt that explodes and slows.",
+      "effects": [
+        {
+          "type": "PROJECTILE",
+          "dmg": 4,
+          "speed": 1.8,
+          "range": 26,
+          "radius": 2,
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 0,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chaos_warp_jump",
+      "slot": 3,
+      "name": "Warp Jump",
+      "class": "MOVEMENT",
+      "cooldown": 9,
+      "description": "Tear a hole in the world and step through.",
+      "effects": [
+        {
+          "type": "BLINK",
+          "range": 11
+        }
+      ]
+    },
+    {
+      "id": "chaos_entropy",
+      "slot": 4,
+      "name": "Entropy",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "The nearer to death you are, the harder you strike.",
+      "effects": [
+        {
+          "type": "P_DMG_DEALT",
+          "condition": "LOW_HP",
+          "mult": 1.2
+        }
+      ]
+    },
+    {
+      "id": "chaos_disruptive_ward",
+      "slot": 5,
+      "name": "Disruptive Ward",
+      "class": "DEFENSE",
+      "cooldown": 26,
+      "description": "Raise a field that absorbs harm and violently shoves away anything near.",
+      "effects": [
+        {
+          "type": "SHIELD",
+          "absorb": 7,
+          "duration": 9
+        },
+        {
+          "type": "PUSH",
+          "radius": 4,
+          "strength": 2.5
+        }
+      ]
+    },
+    {
+      "id": "chaos_wild_surge",
+      "slot": 6,
+      "name": "Wild Surge",
+      "class": "OFFENSE",
+      "cooldown": 14,
+      "description": "Unleash a surge of raw chaos that blasts and sickens.",
+      "effects": [
+        {
+          "type": "BURST",
+          "radius": 5,
+          "dmg": 5,
+          "kb": 2,
+          "status": [
+            {
+              "effect": "nausea",
+              "amp": 0,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chaos_reality_swap",
+      "slot": 7,
+      "name": "Reality Swap",
+      "class": "UTILITY",
+      "cooldown": 24,
+      "description": "Trade places with a distant enemy.",
+      "effects": [
+        {
+          "type": "SWAP",
+          "range": 18
+        }
+      ]
+    },
+    {
+      "id": "chaos_madness_aura",
+      "slot": 8,
+      "name": "Madness Aura",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Enemies who stay close to you slow, as if wading through nonsense.",
+      "effects": [
+        {
+          "type": "P_AURA",
+          "radius": 4,
+          "target": "ENEMY",
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chaos_gambit",
+      "slot": 9,
+      "name": "Gambit",
+      "class": "DEFENSE",
+      "cooldown": 30,
+      "description": "Gamble on yourself: heal, gain a shield of luck and move faster.",
+      "effects": [
+        {
+          "type": "HEAL",
+          "amount": 4
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "absorption",
+              "amp": 1,
+              "dur": 8
+            },
+            {
+              "effect": "speed",
+              "amp": 1,
+              "dur": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chaos_pandemonium",
+      "slot": 10,
+      "name": "Pandemonium",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Tear open a storm of disorder that sickens, slows and weakens everyone, calling lightning on the worst of them.",
+      "effects": [
+        {
+          "type": "ZONE",
+          "radius": 8,
+          "duration": 6,
+          "tick_dmg": 1,
+          "at": "SELF",
+          "status": [
+            {
+              "effect": "nausea",
+              "amp": 0,
+              "dur": 4
+            },
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 3
+            },
+            {
+              "effect": "weakness",
+              "amp": 0,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "type": "LIGHTNING",
+          "range": 15,
+          "dmg": 3,
+          "chain": 2
+        }
+      ]
+    }
+  ]
+}

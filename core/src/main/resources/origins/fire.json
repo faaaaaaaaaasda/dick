@@ -1,0 +1,243 @@
+{
+  "id": "fire",
+  "name": "Fire",
+  "color": "#8b1a1a",
+  "tagline": "Burn bright. Burn everything.",
+  "playstyle": "Aggressive bruiser. Close in with fire, trade blows with burning hits, and explode when cornered.",
+  "strengths": [
+    "Immune to fire and fiery on every attack",
+    "Strong early pressure with high melee damage"
+  ],
+  "weaknesses": [
+    {
+      "text": "Weakened and slowed while in water or rain",
+      "effect": {
+        "type": "P_ENV",
+        "condition": "IN_WATER",
+        "status": [
+          {
+            "effect": "slowness",
+            "amp": 0
+          },
+          {
+            "effect": "weakness",
+            "amp": 0
+          }
+        ]
+      }
+    },
+    {
+      "text": "Takes 50% more freezing damage",
+      "effect": {
+        "type": "P_DMG_TAKEN",
+        "cause": "FREEZE",
+        "mult": 1.5
+      }
+    }
+  ],
+  "fx": {
+    "particle": "FLAME",
+    "particle2": "LAVA",
+    "sound": "entity.blaze.shoot"
+  },
+  "weapon": {
+    "id": "infernal_sword",
+    "name": "Infernal Sword"
+  },
+  "abilities": [
+    {
+      "id": "fire_cinder_skin",
+      "slot": 1,
+      "name": "Cinder Skin",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Flame has no power over a body forged in it.",
+      "effects": [
+        {
+          "type": "P_DMG_TAKEN",
+          "cause": "FIRE",
+          "mult": 0
+        }
+      ]
+    },
+    {
+      "id": "fire_fireball",
+      "slot": 2,
+      "name": "Fireball",
+      "class": "OFFENSE",
+      "cooldown": 8,
+      "description": "Spit a roiling ball of flame that bursts on impact and sets targets alight.",
+      "effects": [
+        {
+          "type": "PROJECTILE",
+          "dmg": 4,
+          "speed": 1.6,
+          "range": 28,
+          "radius": 2,
+          "ignite": 3
+        }
+      ]
+    },
+    {
+      "id": "fire_flame_dash",
+      "slot": 3,
+      "name": "Flame Dash",
+      "class": "MOVEMENT",
+      "cooldown": 9,
+      "description": "Rocket forward in a streak of fire, scorching anything in your path.",
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 7,
+          "dmg": 3
+        }
+      ]
+    },
+    {
+      "id": "fire_ember_heart",
+      "slot": 4,
+      "name": "Ember Heart",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "A steady inner fire gives every strike a little more bite.",
+      "effects": [
+        {
+          "type": "P_ATTR",
+          "attribute": "attack_damage",
+          "amount": 1,
+          "op": "ADD"
+        }
+      ]
+    },
+    {
+      "id": "fire_magma_ward",
+      "slot": 5,
+      "name": "Magma Ward",
+      "class": "DEFENSE",
+      "cooldown": 22,
+      "description": "Encase yourself in molten rock that shields you and erupts outward.",
+      "effects": [
+        {
+          "type": "SHIELD",
+          "absorb": 8,
+          "duration": 10
+        },
+        {
+          "type": "BURST",
+          "radius": 3,
+          "dmg": 2,
+          "kb": 1.5
+        }
+      ]
+    },
+    {
+      "id": "fire_inferno_cone",
+      "slot": 6,
+      "name": "Inferno Cone",
+      "class": "OFFENSE",
+      "cooldown": 15,
+      "description": "Breathe a wide sheet of fire that leaves enemies burning.",
+      "effects": [
+        {
+          "type": "CONE",
+          "range": 8,
+          "angle": 50,
+          "dmg": 5,
+          "ignite": 5
+        }
+      ]
+    },
+    {
+      "id": "fire_smoke_screen",
+      "slot": 7,
+      "name": "Smoke Screen",
+      "class": "UTILITY",
+      "cooldown": 24,
+      "description": "Cloak the area in choking black smoke that blinds those within.",
+      "effects": [
+        {
+          "type": "AREA_DEBUFF",
+          "radius": 6,
+          "status": [
+            {
+              "effect": "blindness",
+              "amp": 0,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fire_phoenix_leap",
+      "slot": 8,
+      "name": "Phoenix Leap",
+      "class": "MOVEMENT",
+      "cooldown": 16,
+      "description": "Spring skyward on wings of fire and crash down in a burst of heat.",
+      "effects": [
+        {
+          "type": "LEAP",
+          "up": 1.2,
+          "fwd": 1.3,
+          "slam_radius": 4,
+          "slam_dmg": 4
+        }
+      ]
+    },
+    {
+      "id": "fire_last_ember",
+      "slot": 9,
+      "name": "Last Ember",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "When near death, the fire inside you flares up and refuses to go out.",
+      "effects": [
+        {
+          "type": "P_LOW_HP",
+          "threshold": 0.3,
+          "status": [
+            {
+              "effect": "strength",
+              "amp": 1,
+              "dur": 8
+            },
+            {
+              "effect": "resistance",
+              "amp": 0,
+              "dur": 8
+            }
+          ],
+          "internal_cd": 120
+        }
+      ]
+    },
+    {
+      "id": "fire_supernova",
+      "slot": 10,
+      "name": "Supernova",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Detonate in a star-bright blast that hurls everything away and sets it ablaze.",
+      "effects": [
+        {
+          "type": "BURST",
+          "radius": 9,
+          "dmg": 10,
+          "kb": 2.5,
+          "ignite": 8
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "resistance",
+              "amp": 1,
+              "dur": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

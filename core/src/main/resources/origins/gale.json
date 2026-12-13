@@ -1,0 +1,248 @@
+{
+  "id": "gale",
+  "name": "Gale",
+  "color": "#a9c4d0",
+  "tagline": "Catch me, if the wind allows.",
+  "playstyle": "Aerial skirmisher. Fast, light and hard to hit, knocking enemies around and striking from above.",
+  "strengths": [
+    "Fastest mobility of any Origin",
+    "Control through knockback and launches"
+  ],
+  "weaknesses": [
+    {
+      "text": "Light frame: loses 1 heart of maximum health",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "max_health",
+        "amount": -2,
+        "op": "ADD"
+      }
+    },
+    {
+      "text": "Thin protection: loses 2 points of armor",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "armor",
+        "amount": -2,
+        "op": "ADD"
+      }
+    }
+  ],
+  "fx": {
+    "particle": "CLOUD",
+    "particle2": "SWEEP_ATTACK",
+    "sound": "entity.phantom.flap"
+  },
+  "weapon": {
+    "id": "galeforce_glaive",
+    "name": "Galeforce Glaive"
+  },
+  "abilities": [
+    {
+      "id": "gale_featherfall",
+      "slot": 1,
+      "name": "Featherfall",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "You never fall hard, and every jump carries you higher.",
+      "effects": [
+        {
+          "type": "P_DMG_TAKEN",
+          "cause": "FALL",
+          "mult": 0
+        },
+        {
+          "type": "P_ATTR",
+          "attribute": "jump_strength",
+          "amount": 0.2,
+          "op": "MULT"
+        }
+      ]
+    },
+    {
+      "id": "gale_gust",
+      "slot": 2,
+      "name": "Gust",
+      "class": "OFFENSE",
+      "cooldown": 7,
+      "description": "Blast a wedge of wind that hurls enemies away.",
+      "effects": [
+        {
+          "type": "CONE",
+          "range": 8,
+          "angle": 70,
+          "dmg": 3,
+          "kb": 2.5
+        }
+      ]
+    },
+    {
+      "id": "gale_wind_rush",
+      "slot": 3,
+      "name": "Wind Rush",
+      "class": "MOVEMENT",
+      "cooldown": 7,
+      "description": "Become the wind and tear forward.",
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 10
+        }
+      ]
+    },
+    {
+      "id": "gale_updraft",
+      "slot": 4,
+      "name": "Updraft",
+      "class": "MOVEMENT",
+      "cooldown": 14,
+      "description": "Ride a column of rising air and drift gently down.",
+      "effects": [
+        {
+          "type": "LEAP",
+          "up": 1.8,
+          "fwd": 0.3
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "slow_falling",
+              "amp": 0,
+              "dur": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gale_zephyr_ward",
+      "slot": 5,
+      "name": "Zephyr Ward",
+      "class": "DEFENSE",
+      "cooldown": 22,
+      "description": "Whip up a protective gale that shoves everything away.",
+      "effects": [
+        {
+          "type": "PUSH",
+          "radius": 5,
+          "strength": 2
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "resistance",
+              "amp": 0,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gale_cyclone",
+      "slot": 6,
+      "name": "Cyclone",
+      "class": "OFFENSE",
+      "cooldown": 14,
+      "description": "Spin up a small cyclone at your target that tugs and cuts.",
+      "effects": [
+        {
+          "type": "ZONE",
+          "radius": 5,
+          "duration": 5,
+          "tick_dmg": 1,
+          "at": "TARGET"
+        },
+        {
+          "type": "PULL",
+          "radius": 5,
+          "strength": 1
+        }
+      ]
+    },
+    {
+      "id": "gale_wind_cutter",
+      "slot": 7,
+      "name": "Wind Cutter",
+      "class": "OFFENSE",
+      "cooldown": 9,
+      "description": "Fling a razor-thin blade of compressed air.",
+      "effects": [
+        {
+          "type": "PROJECTILE",
+          "dmg": 4,
+          "speed": 2.5,
+          "range": 28,
+          "radius": 1
+        }
+      ]
+    },
+    {
+      "id": "gale_tailwind",
+      "slot": 8,
+      "name": "Tailwind",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "The wind is always at your back.",
+      "effects": [
+        {
+          "type": "P_ATTR",
+          "attribute": "movement_speed",
+          "amount": 0.12,
+          "op": "MULT"
+        }
+      ]
+    },
+    {
+      "id": "gale_skyward_launch",
+      "slot": 9,
+      "name": "Skyward Launch",
+      "class": "UTILITY",
+      "cooldown": 18,
+      "description": "Blast an enemy into the sky and leave them helpless.",
+      "effects": [
+        {
+          "type": "LAUNCH",
+          "range": 10,
+          "up": 1.5
+        }
+      ]
+    },
+    {
+      "id": "gale_hurricane",
+      "slot": 10,
+      "name": "Hurricane",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Tear the battlefield apart with a roaring storm of wind that scatters and sickens all within.",
+      "effects": [
+        {
+          "type": "PUSH",
+          "radius": 8,
+          "strength": 3
+        },
+        {
+          "type": "ZONE",
+          "radius": 8,
+          "duration": 8,
+          "tick_dmg": 1.2,
+          "at": "SELF",
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 3
+            },
+            {
+              "effect": "nausea",
+              "amp": 0,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

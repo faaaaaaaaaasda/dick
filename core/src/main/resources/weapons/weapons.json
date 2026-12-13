@@ -1,0 +1,760 @@
+[
+  {
+    "id": "shadow_blade",
+    "origin": "shadow",
+    "name": "Shadow Blade",
+    "shape": "sword",
+    "rarity": "ABYSSAL",
+    "damage": 7.0,
+    "attackSpeed": 1.8,
+    "description": "A blade that drinks the light around it. Fast, quiet and cruel.",
+    "special": {
+      "name": "Umbral Rend",
+      "cooldown": 30,
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 6,
+          "dmg": 5,
+          "invuln": 0.3
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "invisibility",
+              "amp": 0,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.2,
+      "targetStatus": [
+        {
+          "effect": "darkness",
+          "amp": 0,
+          "dur": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "infernal_sword",
+    "origin": "fire",
+    "name": "Infernal Sword",
+    "shape": "sword",
+    "rarity": "CURSED",
+    "damage": 8.0,
+    "attackSpeed": 1.6,
+    "description": "Forged in a volcano's heart. Its edge never cools.",
+    "special": {
+      "name": "Hellfire Sweep",
+      "cooldown": 28,
+      "effects": [
+        {
+          "type": "BURST",
+          "radius": 5,
+          "dmg": 6,
+          "kb": 1.5,
+          "ignite": 5
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.35,
+      "ignite": 4
+    }
+  },
+  {
+    "id": "frozen_scythe",
+    "origin": "ice",
+    "name": "Frozen Scythe",
+    "shape": "scythe",
+    "rarity": "ABYSSAL",
+    "damage": 6.5,
+    "attackSpeed": 1.4,
+    "description": "Reaps warmth from everything it touches.",
+    "special": {
+      "name": "Winter's Reaping",
+      "cooldown": 32,
+      "effects": [
+        {
+          "type": "CONE",
+          "range": 8,
+          "angle": 120,
+          "dmg": 6,
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 2,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "type": "ROOT",
+          "range": 10,
+          "duration": 1.5
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.25,
+      "targetStatus": [
+        {
+          "effect": "slowness",
+          "amp": 1,
+          "dur": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "thunder_spear",
+    "origin": "storm",
+    "name": "Thunder Spear",
+    "shape": "spear",
+    "rarity": "MYTHIC",
+    "damage": 7.5,
+    "attackSpeed": 1.3,
+    "description": "A long spear that hums with captured lightning.",
+    "special": {
+      "name": "Skypierce",
+      "cooldown": 30,
+      "effects": [
+        {
+          "type": "LIGHTNING",
+          "range": 28,
+          "dmg": 8,
+          "chain": 1
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.2,
+      "targetStatus": [
+        {
+          "effect": "slowness",
+          "amp": 1,
+          "dur": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "blood_reaper",
+    "origin": "blood",
+    "name": "Blood Reaper",
+    "shape": "scythe",
+    "rarity": "CURSED",
+    "damage": 7.0,
+    "attackSpeed": 1.3,
+    "description": "Every cut it makes is paid back to its wielder.",
+    "special": {
+      "name": "Reaping Harvest",
+      "cooldown": 35,
+      "effects": [
+        {
+          "type": "LIFE_DRAIN",
+          "radius": 6,
+          "dmg": 7,
+          "heal_ratio": 0.7
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.3,
+      "selfStatus": [
+        {
+          "effect": "regeneration",
+          "amp": 1,
+          "dur": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "void_dagger",
+    "origin": "void",
+    "name": "Void Dagger",
+    "shape": "dagger",
+    "rarity": "ABYSSAL",
+    "damage": 5.5,
+    "attackSpeed": 2.0,
+    "description": "A short blade cut from the dark between worlds.",
+    "special": {
+      "name": "Rift Strike",
+      "cooldown": 24,
+      "effects": [
+        {
+          "type": "BLINK",
+          "range": 10
+        },
+        {
+          "type": "DASH",
+          "dist": 3,
+          "dmg": 5
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.25,
+      "targetStatus": [
+        {
+          "effect": "darkness",
+          "amp": 0,
+          "dur": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "divine_blade",
+    "origin": "light",
+    "name": "Divine Blade",
+    "shape": "sword",
+    "rarity": "MYTHIC",
+    "damage": 7.5,
+    "attackSpeed": 1.6,
+    "description": "A sword of pure radiance. Evil cannot hold it.",
+    "special": {
+      "name": "Holy Judgement",
+      "cooldown": 40,
+      "effects": [
+        {
+          "type": "BEAM",
+          "dmg": 8,
+          "range": 22,
+          "pierce": true,
+          "status": [
+            {
+              "effect": "glowing",
+              "amp": 0,
+              "dur": 5
+            }
+          ]
+        },
+        {
+          "type": "HEAL",
+          "amount": 4
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.25,
+      "targetStatus": [
+        {
+          "effect": "glowing",
+          "amp": 0,
+          "dur": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "dragon_greatsword",
+    "origin": "dragon",
+    "name": "Dragon Greatsword",
+    "shape": "greatsword",
+    "rarity": "MYTHIC",
+    "damage": 9.5,
+    "attackSpeed": 0.9,
+    "description": "Hewn from a dragon's fang. Slow to swing, impossible to ignore.",
+    "special": {
+      "name": "Wyrmfire Cleave",
+      "cooldown": 45,
+      "effects": [
+        {
+          "type": "CONE",
+          "range": 9,
+          "angle": 100,
+          "dmg": 10,
+          "kb": 2,
+          "ignite": 4
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.3,
+      "ignite": 3
+    }
+  },
+  {
+    "id": "titans_maul",
+    "origin": "earth",
+    "name": "Titan's Maul",
+    "shape": "maul",
+    "rarity": "CURSED",
+    "damage": 10.0,
+    "attackSpeed": 0.8,
+    "description": "A block of mountain on a haft. Each swing shakes the ground.",
+    "special": {
+      "name": "Earthshatter",
+      "cooldown": 42,
+      "effects": [
+        {
+          "type": "LEAP",
+          "up": 1.2,
+          "fwd": 0.5,
+          "slam_radius": 5,
+          "slam_dmg": 9
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.2,
+      "targetStatus": [
+        {
+          "effect": "slowness",
+          "amp": 2,
+          "dur": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "vipers_fang",
+    "origin": "venom",
+    "name": "Viper's Fang",
+    "shape": "dagger",
+    "rarity": "CURSED",
+    "damage": 5.0,
+    "attackSpeed": 2.0,
+    "description": "A curved fang still dripping with something unkind.",
+    "special": {
+      "name": "Serpent's Kiss",
+      "cooldown": 26,
+      "effects": [
+        {
+          "type": "PROJECTILE",
+          "dmg": 4,
+          "speed": 2.4,
+          "range": 20,
+          "status": [
+            {
+              "effect": "poison",
+              "amp": 2,
+              "dur": 6
+            },
+            {
+              "effect": "weakness",
+              "amp": 0,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.35,
+      "targetStatus": [
+        {
+          "effect": "poison",
+          "amp": 0,
+          "dur": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "gravebound_scepter",
+    "origin": "necro",
+    "name": "Gravebound Scepter",
+    "shape": "scepter",
+    "rarity": "ABYSSAL",
+    "damage": 5.5,
+    "attackSpeed": 1.4,
+    "description": "A bone-topped staff that whispers to the buried.",
+    "special": {
+      "name": "Call the Grave",
+      "cooldown": 50,
+      "effects": [
+        {
+          "type": "SUMMON",
+          "mob": "SKELETON",
+          "count": 3,
+          "duration": 25
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.25,
+      "targetStatus": [
+        {
+          "effect": "wither",
+          "amp": 0,
+          "dur": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "ironclad_halberd",
+    "origin": "iron",
+    "name": "Ironclad Halberd",
+    "shape": "halberd",
+    "rarity": "CURSED",
+    "damage": 8.5,
+    "attackSpeed": 1.1,
+    "description": "Heavy, long and utterly reliable.",
+    "special": {
+      "name": "Bulwark Charge",
+      "cooldown": 36,
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 6,
+          "dmg": 5
+        },
+        {
+          "type": "PUSH",
+          "radius": 4,
+          "strength": 2
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "resistance",
+              "amp": 1,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.2,
+      "selfStatus": [
+        {
+          "effect": "resistance",
+          "amp": 0,
+          "dur": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "tidecaller_trident",
+    "origin": "tide",
+    "name": "Tidecaller Trident",
+    "shape": "trident",
+    "rarity": "MYTHIC",
+    "damage": 7.5,
+    "attackSpeed": 1.4,
+    "description": "Calls the sea to heel. The sea answers.",
+    "special": {
+      "name": "Riptide Surge",
+      "cooldown": 28,
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 9,
+          "dmg": 5
+        },
+        {
+          "type": "PULL",
+          "radius": 6,
+          "strength": 1.2
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.25,
+      "targetStatus": [
+        {
+          "effect": "slowness",
+          "amp": 1,
+          "dur": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "galeforce_glaive",
+    "origin": "gale",
+    "name": "Galeforce Glaive",
+    "shape": "glaive",
+    "rarity": "ABYSSAL",
+    "damage": 7.0,
+    "attackSpeed": 1.5,
+    "description": "A blade that cuts the wind and throws the wounded.",
+    "special": {
+      "name": "Cyclone Slash",
+      "cooldown": 26,
+      "effects": [
+        {
+          "type": "CONE",
+          "range": 6,
+          "angle": 100,
+          "dmg": 5,
+          "kb": 3
+        },
+        {
+          "type": "LAUNCH",
+          "range": 6,
+          "up": 1.2
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.2,
+      "targetStatus": [
+        {
+          "effect": "levitation",
+          "amp": 0,
+          "dur": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "sandstorm_khopesh",
+    "origin": "dune",
+    "name": "Sandstorm Khopesh",
+    "shape": "khopesh",
+    "rarity": "CURSED",
+    "damage": 7.5,
+    "attackSpeed": 1.5,
+    "description": "A sickle-sword that kicks up a stinging storm.",
+    "special": {
+      "name": "Sandstorm Cleave",
+      "cooldown": 30,
+      "effects": [
+        {
+          "type": "CONE",
+          "range": 7,
+          "angle": 90,
+          "dmg": 6,
+          "status": [
+            {
+              "effect": "blindness",
+              "amp": 0,
+              "dur": 4
+            },
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.25,
+      "targetStatus": [
+        {
+          "effect": "blindness",
+          "amp": 0,
+          "dur": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "wraith_katana",
+    "origin": "spirit",
+    "name": "Wraith Katana",
+    "shape": "katana",
+    "rarity": "ABYSSAL",
+    "damage": 6.5,
+    "attackSpeed": 1.9,
+    "description": "A pale, humming katana that parts air and flesh alike.",
+    "special": {
+      "name": "Phantom Cut",
+      "cooldown": 28,
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 8,
+          "dmg": 6,
+          "invuln": 0.5
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.25,
+      "selfStatus": [
+        {
+          "effect": "speed",
+          "amp": 1,
+          "dur": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "chrono_rapier",
+    "origin": "time",
+    "name": "Chrono Rapier",
+    "shape": "rapier",
+    "rarity": "MYTHIC",
+    "damage": 6.0,
+    "attackSpeed": 2.0,
+    "description": "A needle-thin blade that strikes a half-second before you swing.",
+    "special": {
+      "name": "Fracture Time",
+      "cooldown": 45,
+      "effects": [
+        {
+          "type": "REWIND",
+          "seconds": 4
+        },
+        {
+          "type": "BURST",
+          "radius": 5,
+          "dmg": 5,
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.2,
+      "selfStatus": [
+        {
+          "effect": "haste",
+          "amp": 1,
+          "dur": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "chaos_cleaver",
+    "origin": "chaos",
+    "name": "Chaos Cleaver",
+    "shape": "cleaver",
+    "rarity": "CURSED",
+    "damage": 8.0,
+    "attackSpeed": 1.3,
+    "description": "Jagged, uneven and never the same weapon twice.",
+    "special": {
+      "name": "Havoc",
+      "cooldown": 30,
+      "effects": [
+        {
+          "type": "BURST",
+          "radius": 5,
+          "dmg": 6,
+          "kb": 2,
+          "status": [
+            {
+              "effect": "nausea",
+              "amp": 0,
+              "dur": 4
+            }
+          ]
+        },
+        {
+          "type": "LIGHTNING",
+          "range": 12,
+          "dmg": 3
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.3,
+      "targetStatus": [
+        {
+          "effect": "nausea",
+          "amp": 0,
+          "dur": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "primal_claws",
+    "origin": "beast",
+    "name": "Primal Claws",
+    "shape": "claws",
+    "rarity": "ABYSSAL",
+    "damage": 5.5,
+    "attackSpeed": 2.0,
+    "description": "Claws of something old and hungry.",
+    "special": {
+      "name": "Frenzy",
+      "cooldown": 30,
+      "effects": [
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "strength",
+              "amp": 1,
+              "dur": 6
+            },
+            {
+              "effect": "speed",
+              "amp": 2,
+              "dur": 6
+            }
+          ]
+        },
+        {
+          "type": "DASH",
+          "dist": 5,
+          "dmg": 4
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.3,
+      "targetStatus": [
+        {
+          "effect": "poison",
+          "amp": 0,
+          "dur": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "crescent_moonblade",
+    "origin": "moon",
+    "name": "Crescent Moonblade",
+    "shape": "crescent",
+    "rarity": "MYTHIC",
+    "damage": 7.0,
+    "attackSpeed": 1.6,
+    "description": "A curved blade of pale silver that glows beneath the moon.",
+    "special": {
+      "name": "Eclipse Cut",
+      "cooldown": 34,
+      "effects": [
+        {
+          "type": "BEAM",
+          "dmg": 7,
+          "range": 20,
+          "pierce": true
+        },
+        {
+          "type": "MARK",
+          "range": 20,
+          "duration": 8,
+          "bonus_pct": 25
+        }
+      ]
+    },
+    "onHit": {
+      "chance": 0.25,
+      "targetStatus": [
+        {
+          "effect": "glowing",
+          "amp": 0,
+          "dur": 4
+        }
+      ]
+    }
+  }
+]

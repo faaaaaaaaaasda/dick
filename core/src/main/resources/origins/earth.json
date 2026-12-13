@@ -1,0 +1,257 @@
+{
+  "id": "earth",
+  "name": "Earth",
+  "color": "#6b4f2a",
+  "tagline": "Unmoving. Unbreaking.",
+  "playstyle": "Tank and zoner. Absorb attacks, pin enemies in place, and hit hard when they are stuck.",
+  "strengths": [
+    "Heavy armor and knockback resistance",
+    "Strong at holding ground"
+  ],
+  "weaknesses": [
+    {
+      "text": "Ponderous: 10% slower movement",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "movement_speed",
+        "amount": -0.1,
+        "op": "MULT"
+      }
+    },
+    {
+      "text": "Takes 50% more lightning damage",
+      "effect": {
+        "type": "P_DMG_TAKEN",
+        "cause": "LIGHTNING",
+        "mult": 1.5
+      }
+    }
+  ],
+  "fx": {
+    "particle": "WHITE_ASH",
+    "particle2": "CLOUD",
+    "sound": "entity.iron_golem.attack"
+  },
+  "weapon": {
+    "id": "titans_maul",
+    "name": "Titan's Maul"
+  },
+  "abilities": [
+    {
+      "id": "earth_stoneskin",
+      "slot": 1,
+      "name": "Stoneskin",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Your hide is as hard as the mountain.",
+      "effects": [
+        {
+          "type": "P_ATTR",
+          "attribute": "armor",
+          "amount": 3,
+          "op": "ADD"
+        },
+        {
+          "type": "P_ATTR",
+          "attribute": "knockback_resistance",
+          "amount": 0.4,
+          "op": "ADD"
+        }
+      ]
+    },
+    {
+      "id": "earth_rock_throw",
+      "slot": 2,
+      "name": "Rock Throw",
+      "class": "OFFENSE",
+      "cooldown": 8,
+      "description": "Rip up a boulder and hurl it at your enemy.",
+      "effects": [
+        {
+          "type": "PROJECTILE",
+          "dmg": 5,
+          "speed": 1.4,
+          "range": 24,
+          "radius": 1
+        }
+      ]
+    },
+    {
+      "id": "earth_earthen_stride",
+      "slot": 3,
+      "name": "Earthen Stride",
+      "class": "MOVEMENT",
+      "cooldown": 12,
+      "description": "The ground itself carries you faster and higher.",
+      "effects": [
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 1,
+              "dur": 6
+            },
+            {
+              "effect": "jump_boost",
+              "amp": 1,
+              "dur": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earth_bedrock_will",
+      "slot": 4,
+      "name": "Bedrock Will",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "At the brink, you dig in and refuse to fall.",
+      "effects": [
+        {
+          "type": "P_LOW_HP",
+          "threshold": 0.35,
+          "status": [
+            {
+              "effect": "resistance",
+              "amp": 1,
+              "dur": 8
+            },
+            {
+              "effect": "regeneration",
+              "amp": 0,
+              "dur": 6
+            }
+          ],
+          "internal_cd": 100
+        }
+      ]
+    },
+    {
+      "id": "earth_granite_shell",
+      "slot": 5,
+      "name": "Granite Shell",
+      "class": "DEFENSE",
+      "cooldown": 24,
+      "description": "Armor yourself in layered granite.",
+      "effects": [
+        {
+          "type": "SHIELD",
+          "absorb": 9,
+          "duration": 10
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "resistance",
+              "amp": 1,
+              "dur": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earth_quake",
+      "slot": 6,
+      "name": "Quake",
+      "class": "OFFENSE",
+      "cooldown": 16,
+      "description": "Stamp the ground and send a tremor that slows and bruises everything nearby.",
+      "effects": [
+        {
+          "type": "BURST",
+          "radius": 7,
+          "dmg": 5,
+          "kb": 1,
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earth_stone_grasp",
+      "slot": 7,
+      "name": "Stone Grasp",
+      "class": "UTILITY",
+      "cooldown": 20,
+      "description": "Stone hands rise from the ground and clamp onto a distant enemy.",
+      "effects": [
+        {
+          "type": "ROOT",
+          "range": 12,
+          "duration": 2.5
+        }
+      ]
+    },
+    {
+      "id": "earth_fissure",
+      "slot": 8,
+      "name": "Fissure",
+      "class": "OFFENSE",
+      "cooldown": 14,
+      "description": "Split the earth in a line that damages everything along it.",
+      "effects": [
+        {
+          "type": "BEAM",
+          "dmg": 6,
+          "range": 16,
+          "pierce": true
+        }
+      ]
+    },
+    {
+      "id": "earth_titan_s_resolve",
+      "slot": 9,
+      "name": "Titan's Resolve",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "You take blows to the body as if they were nothing.",
+      "effects": [
+        {
+          "type": "P_DMG_TAKEN",
+          "cause": "MELEE",
+          "mult": 0.9
+        }
+      ]
+    },
+    {
+      "id": "earth_cataclysm",
+      "slot": 10,
+      "name": "Cataclysm",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Leap skyward and strike the ground with the force of a landslide, leaving rubble that slows all in it.",
+      "effects": [
+        {
+          "type": "LEAP",
+          "up": 1.8,
+          "fwd": 0.4,
+          "slam_radius": 6,
+          "slam_dmg": 9
+        },
+        {
+          "type": "ZONE",
+          "radius": 6,
+          "duration": 5,
+          "tick_dmg": 0.8,
+          "at": "SELF",
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 2,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

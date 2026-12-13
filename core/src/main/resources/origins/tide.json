@@ -1,0 +1,269 @@
+{
+  "id": "tide",
+  "name": "Tide",
+  "color": "#1f5f7a",
+  "tagline": "The sea takes what it is owed.",
+  "playstyle": "Flow fighter. Dominant in and near water, pulling enemies in and washing them away.",
+  "strengths": [
+    "Heals and hits harder in water",
+    "Great at pulling and knocking enemies around"
+  ],
+  "weaknesses": [
+    {
+      "text": "Conducts electricity: 50% more lightning damage",
+      "effect": {
+        "type": "P_DMG_TAKEN",
+        "cause": "LIGHTNING",
+        "mult": 1.5
+      }
+    },
+    {
+      "text": "Weakened and drained in the Nether",
+      "effect": {
+        "type": "P_ENV",
+        "condition": "IN_NETHER",
+        "status": [
+          {
+            "effect": "weakness",
+            "amp": 0
+          },
+          {
+            "effect": "mining_fatigue",
+            "amp": 0
+          }
+        ]
+      }
+    }
+  ],
+  "fx": {
+    "particle": "BUBBLE_POP",
+    "particle2": "SPLASH",
+    "sound": "entity.dolphin.splash"
+  },
+  "weapon": {
+    "id": "tidecaller_trident",
+    "name": "Tidecaller Trident"
+  },
+  "abilities": [
+    {
+      "id": "tide_gills",
+      "slot": 1,
+      "name": "Gills",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "In water you breathe easily, swim fast and fight with new strength.",
+      "effects": [
+        {
+          "type": "P_ENV",
+          "condition": "IN_WATER",
+          "status": [
+            {
+              "effect": "water_breathing",
+              "amp": 0
+            },
+            {
+              "effect": "dolphins_grace",
+              "amp": 0
+            },
+            {
+              "effect": "strength",
+              "amp": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tide_water_jet",
+      "slot": 2,
+      "name": "Water Jet",
+      "class": "OFFENSE",
+      "cooldown": 8,
+      "description": "Fire a pressurised jet of water that slows its target.",
+      "effects": [
+        {
+          "type": "BEAM",
+          "dmg": 4,
+          "range": 18,
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tide_riptide_rush",
+      "slot": 3,
+      "name": "Riptide Rush",
+      "class": "MOVEMENT",
+      "cooldown": 8,
+      "description": "Ride a surge of water forward, striking anything you pass.",
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 9,
+          "dmg": 2
+        }
+      ]
+    },
+    {
+      "id": "tide_tidal_blood",
+      "slot": 4,
+      "name": "Tidal Blood",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Water restores you: heavily in the sea, lightly in the rain.",
+      "effects": [
+        {
+          "type": "P_REGEN",
+          "condition": "IN_WATER",
+          "hp_per_sec": 0.3
+        },
+        {
+          "type": "P_REGEN",
+          "condition": "IN_RAIN",
+          "hp_per_sec": 0.15
+        }
+      ]
+    },
+    {
+      "id": "tide_bubble_shield",
+      "slot": 5,
+      "name": "Bubble Shield",
+      "class": "DEFENSE",
+      "cooldown": 24,
+      "description": "Wrap yourself in a bubble that absorbs harm and rinses away every affliction.",
+      "effects": [
+        {
+          "type": "SHIELD",
+          "absorb": 9,
+          "duration": 9
+        },
+        {
+          "type": "CLEANSE"
+        }
+      ]
+    },
+    {
+      "id": "tide_tidal_wave",
+      "slot": 6,
+      "name": "Tidal Wave",
+      "class": "OFFENSE",
+      "cooldown": 16,
+      "description": "Summon a crashing wall of water that batters everything in front of you.",
+      "effects": [
+        {
+          "type": "CONE",
+          "range": 10,
+          "angle": 90,
+          "dmg": 5,
+          "kb": 2.5
+        }
+      ]
+    },
+    {
+      "id": "tide_undertow",
+      "slot": 7,
+      "name": "Undertow",
+      "class": "UTILITY",
+      "cooldown": 20,
+      "description": "Drag nearby enemies toward you while the current slows them.",
+      "effects": [
+        {
+          "type": "PULL",
+          "radius": 8,
+          "strength": 1.5
+        },
+        {
+          "type": "AREA_DEBUFF",
+          "radius": 8,
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tide_wave_rider",
+      "slot": 8,
+      "name": "Wave Rider",
+      "class": "MOVEMENT",
+      "cooldown": 16,
+      "description": "Surf up and over the battlefield on a rolling wave.",
+      "effects": [
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "dolphins_grace",
+              "amp": 0,
+              "dur": 8
+            },
+            {
+              "effect": "speed",
+              "amp": 1,
+              "dur": 8
+            }
+          ]
+        },
+        {
+          "type": "LEAP",
+          "up": 1,
+          "fwd": 1.5
+        }
+      ]
+    },
+    {
+      "id": "tide_pressure_point",
+      "slot": 9,
+      "name": "Pressure Point",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Fighting in water, each strike carries the weight of the deep.",
+      "effects": [
+        {
+          "type": "P_DMG_DEALT",
+          "condition": "IN_WATER",
+          "mult": 1.2
+        }
+      ]
+    },
+    {
+      "id": "tide_maelstrom",
+      "slot": 10,
+      "name": "Maelstrom",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Conjure a giant whirlpool that pulls everything in and crushes it.",
+      "effects": [
+        {
+          "type": "ZONE",
+          "radius": 8,
+          "duration": 8,
+          "tick_dmg": 1.2,
+          "at": "SELF",
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 2,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "type": "PULL",
+          "radius": 8,
+          "strength": 1.2
+        }
+      ]
+    }
+  ]
+}

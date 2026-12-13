@@ -1,0 +1,286 @@
+{
+  "id": "ice",
+  "name": "Ice",
+  "color": "#5aa0c8",
+  "tagline": "Winter does not hurry. It simply arrives.",
+  "playstyle": "Controller. Slow and root enemies, then break them while they cannot escape.",
+  "strengths": [
+    "Powerful crowd control and slows",
+    "Naturally armored and immune to freezing"
+  ],
+  "weaknesses": [
+    {
+      "text": "Takes 50% more fire damage",
+      "effect": {
+        "type": "P_DMG_TAKEN",
+        "cause": "FIRE",
+        "mult": 1.5
+      }
+    },
+    {
+      "text": "Weakened and slowed in the Nether",
+      "effect": {
+        "type": "P_ENV",
+        "condition": "IN_NETHER",
+        "status": [
+          {
+            "effect": "weakness",
+            "amp": 0
+          },
+          {
+            "effect": "slowness",
+            "amp": 0
+          }
+        ]
+      }
+    }
+  ],
+  "fx": {
+    "particle": "SNOWFLAKE",
+    "particle2": "CLOUD",
+    "sound": "entity.player.hurt_freeze"
+  },
+  "weapon": {
+    "id": "frozen_scythe",
+    "name": "Frozen Scythe"
+  },
+  "abilities": [
+    {
+      "id": "ice_frostbound",
+      "slot": 1,
+      "name": "Frostbound",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Cold is your element: freezing cannot hurt you, and snow quickens and hardens you.",
+      "effects": [
+        {
+          "type": "P_DMG_TAKEN",
+          "cause": "FREEZE",
+          "mult": 0
+        },
+        {
+          "type": "P_ENV",
+          "condition": "IN_SNOW",
+          "status": [
+            {
+              "effect": "speed",
+              "amp": 0
+            },
+            {
+              "effect": "resistance",
+              "amp": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ice_ice_shard",
+      "slot": 2,
+      "name": "Ice Shard",
+      "class": "OFFENSE",
+      "cooldown": 7,
+      "description": "Fire a jagged shard of ice that chills whoever it strikes.",
+      "effects": [
+        {
+          "type": "PROJECTILE",
+          "dmg": 4,
+          "speed": 2.2,
+          "range": 30,
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ice_glacial_slide",
+      "slot": 3,
+      "name": "Glacial Slide",
+      "class": "MOVEMENT",
+      "cooldown": 10,
+      "description": "Skate forward across the air, leaving a slick of frost behind you.",
+      "effects": [
+        {
+          "type": "DASH",
+          "dist": 9
+        },
+        {
+          "type": "TRAIL",
+          "duration": 5,
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ice_rime_armor",
+      "slot": 4,
+      "name": "Rime Armor",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "A shell of hoarfrost lies over your skin.",
+      "effects": [
+        {
+          "type": "P_ATTR",
+          "attribute": "armor",
+          "amount": 2,
+          "op": "ADD"
+        }
+      ]
+    },
+    {
+      "id": "ice_frozen_bulwark",
+      "slot": 5,
+      "name": "Frozen Bulwark",
+      "class": "DEFENSE",
+      "cooldown": 22,
+      "description": "Raise a wall of ice around yourself that chills anyone who gets close.",
+      "effects": [
+        {
+          "type": "SHIELD",
+          "absorb": 8,
+          "duration": 8
+        },
+        {
+          "type": "AREA_DEBUFF",
+          "radius": 4,
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ice_frost_nova",
+      "slot": 6,
+      "name": "Frost Nova",
+      "class": "OFFENSE",
+      "cooldown": 18,
+      "description": "Release a ring of killing cold that shoves back and slows all nearby.",
+      "effects": [
+        {
+          "type": "BURST",
+          "radius": 6,
+          "dmg": 5,
+          "kb": 1,
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 2,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ice_deep_freeze",
+      "slot": 7,
+      "name": "Deep Freeze",
+      "class": "UTILITY",
+      "cooldown": 20,
+      "description": "Lock a distant enemy in solid ice, holding them motionless for a moment.",
+      "effects": [
+        {
+          "type": "ROOT",
+          "range": 14,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "ice_winter_s_embrace",
+      "slot": 8,
+      "name": "Winter's Embrace",
+      "class": "DEFENSE",
+      "cooldown": 30,
+      "description": "Let the cold close around you, dulling pain and slowly mending wounds.",
+      "effects": [
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "resistance",
+              "amp": 1,
+              "dur": 6
+            },
+            {
+              "effect": "regeneration",
+              "amp": 1,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ice_cold_snap",
+      "slot": 9,
+      "name": "Cold Snap",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Your blows leave a creeping chill that sometimes slows the target.",
+      "effects": [
+        {
+          "type": "P_ON_HIT",
+          "chance": 0.25,
+          "target_status": [
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ice_absolute_zero",
+      "slot": 10,
+      "name": "Absolute Zero",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Stop the world in a field of unbearable cold that crushes and freezes everything inside.",
+      "effects": [
+        {
+          "type": "ZONE",
+          "radius": 7,
+          "duration": 8,
+          "tick_dmg": 1.5,
+          "at": "SELF",
+          "status": [
+            {
+              "effect": "slowness",
+              "amp": 3,
+              "dur": 3
+            }
+          ]
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "resistance",
+              "amp": 1,
+              "dur": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

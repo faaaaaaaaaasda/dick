@@ -1,0 +1,271 @@
+{
+  "id": "moon",
+  "name": "Moon",
+  "color": "#b8c0e0",
+  "tagline": "The night is mine, and it is long.",
+  "playstyle": "Ranged support. Strong at night, shoots from afar, marks and heals with moonlight.",
+  "strengths": [
+    "Peak power at night",
+    "Strong at range, with healing for allies"
+  ],
+  "weaknesses": [
+    {
+      "text": "Weakened in daylight",
+      "effect": {
+        "type": "P_ENV",
+        "condition": "DAY",
+        "status": [
+          {
+            "effect": "weakness",
+            "amp": 0
+          }
+        ]
+      }
+    },
+    {
+      "text": "Delicate: loses 1 heart of maximum health",
+      "effect": {
+        "type": "P_ATTR",
+        "attribute": "max_health",
+        "amount": -2,
+        "op": "ADD"
+      }
+    }
+  ],
+  "fx": {
+    "particle": "END_ROD",
+    "particle2": "GLOW",
+    "sound": "block.amethyst_block.chime"
+  },
+  "weapon": {
+    "id": "crescent_moonblade",
+    "name": "Crescent Moonblade"
+  },
+  "abilities": [
+    {
+      "id": "moon_moonlit",
+      "slot": 1,
+      "name": "Moonlit",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "At night you see, move and endure better.",
+      "effects": [
+        {
+          "type": "P_ENV",
+          "condition": "NIGHT",
+          "status": [
+            {
+              "effect": "night_vision",
+              "amp": 0
+            },
+            {
+              "effect": "speed",
+              "amp": 0
+            },
+            {
+              "effect": "resistance",
+              "amp": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moon_lunar_arrow",
+      "slot": 2,
+      "name": "Lunar Arrow",
+      "class": "OFFENSE",
+      "cooldown": 6,
+      "description": "Loose a fast arrow of pale light that flies true.",
+      "effects": [
+        {
+          "type": "PROJECTILE",
+          "dmg": 5,
+          "speed": 3,
+          "range": 40
+        }
+      ]
+    },
+    {
+      "id": "moon_moonstep",
+      "slot": 3,
+      "name": "Moonstep",
+      "class": "MOVEMENT",
+      "cooldown": 10,
+      "description": "Step along a moonbeam and float gently down.",
+      "effects": [
+        {
+          "type": "BLINK",
+          "range": 10
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "slow_falling",
+              "amp": 0,
+              "dur": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moon_silver_light",
+      "slot": 4,
+      "name": "Silver Light",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "Untouched, you strike with cold precision.",
+      "effects": [
+        {
+          "type": "P_DMG_DEALT",
+          "condition": "FULL_HP",
+          "mult": 1.15
+        }
+      ]
+    },
+    {
+      "id": "moon_moonveil",
+      "slot": 5,
+      "name": "Moonveil",
+      "class": "DEFENSE",
+      "cooldown": 26,
+      "description": "Draw a veil of moonlight over yourself that absorbs harm and washes away curses.",
+      "effects": [
+        {
+          "type": "SHIELD",
+          "absorb": 7,
+          "duration": 10
+        },
+        {
+          "type": "CLEANSE"
+        }
+      ]
+    },
+    {
+      "id": "moon_crescent_volley",
+      "slot": 6,
+      "name": "Crescent Volley",
+      "class": "OFFENSE",
+      "cooldown": 14,
+      "description": "Loose a fan of crescent-shaped arrows that mark those they hit.",
+      "effects": [
+        {
+          "type": "CONE",
+          "range": 14,
+          "angle": 40,
+          "dmg": 6,
+          "status": [
+            {
+              "effect": "glowing",
+              "amp": 0,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moon_starfall",
+      "slot": 7,
+      "name": "Starfall",
+      "class": "UTILITY",
+      "cooldown": 20,
+      "description": "Call falling starlight on a target area, exposing and slowing enemies caught in it.",
+      "effects": [
+        {
+          "type": "ZONE",
+          "radius": 6,
+          "duration": 6,
+          "at": "TARGET",
+          "status": [
+            {
+              "effect": "glowing",
+              "amp": 0,
+              "dur": 3
+            },
+            {
+              "effect": "slowness",
+              "amp": 1,
+              "dur": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moon_lunar_grace",
+      "slot": 8,
+      "name": "Lunar Grace",
+      "class": "DEFENSE",
+      "cooldown": 28,
+      "description": "Bathe yourself and your allies in healing moonlight.",
+      "effects": [
+        {
+          "type": "HEAL",
+          "amount": 5,
+          "radius": 6
+        },
+        {
+          "type": "SELF_BUFF",
+          "status": [
+            {
+              "effect": "regeneration",
+              "amp": 1,
+              "dur": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moon_phase_of_the_moon",
+      "slot": 9,
+      "name": "Phase of the Moon",
+      "class": "PASSIVE",
+      "cooldown": 0,
+      "description": "The night mends you slowly.",
+      "effects": [
+        {
+          "type": "P_REGEN",
+          "condition": "NIGHT",
+          "hp_per_sec": 0.2
+        }
+      ]
+    },
+    {
+      "id": "moon_full_moon",
+      "slot": 10,
+      "name": "Full Moon",
+      "class": "OFFENSE",
+      "cooldown": 120,
+      "description": "Let the full moon blaze down: a piercing beam of light and a blast that exposes and weakens.",
+      "effects": [
+        {
+          "type": "BEAM",
+          "dmg": 8,
+          "range": 30,
+          "pierce": true
+        },
+        {
+          "type": "BURST",
+          "radius": 7,
+          "dmg": 5,
+          "status": [
+            {
+              "effect": "glowing",
+              "amp": 0,
+              "dur": 8
+            },
+            {
+              "effect": "weakness",
+              "amp": 0,
+              "dur": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
